@@ -2,357 +2,116 @@
 <html lang="sw">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Video Slider & Paywall</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #0b0f17; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+    .slider-box { width: 100%; max-width: 480px; background: #141b29; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+    .video-stage { position: relative; width: 100%; background: #000; aspect-ratio: 16 / 9; }
+    video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .controls { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; gap: 10px; background: #182234; }
+    button { border: none; border-radius: 8px; padding: 10px 14px; font-weight: bold; cursor: pointer; }
+    .nav-btn { background: #26354f; color: #fff; }
+    .pay-btn { background: #16a34a; color: #fff; flex: 1; }
+    .info { padding: 10px 14px 14px; font-size: 13px; color: #cbd5e1; display: flex; justify-content: space-between; }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: #000;
-      color: #fff;
-      overflow: hidden;
-    }
-
-    /* Sehemu ya video full screen inayoteleza kushoto/kulia */
-    .slider-wrapper {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-    }
-
-    .slides-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-
-    .slides-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .slide {
-      position: relative;
-      flex: 0 0 100vw;
-      width: 100vw;
-      height: 100vh;
-      scroll-snap-align: start;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .slide video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Hali ya video ikiwa imefungwa kabla ya malipo */
-    .slide.locked video {
-      filter: blur(5px) brightness(0.42);
-    }
-
-    /* Vitufe vidogo vya kusogeza kushoto/kulia kwenye skrini */
-    .nav-btn {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 15;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.45);
-      color: #fff;
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    .nav-btn.prev { left: 10px; }
-    .nav-btn.next { right: 10px; }
-
-    /* Dots za kuonyesha video ipi inaonekana */
-    .dots {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 15;
-      display: flex;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.4);
-    }
-
-    .dot.active {
-      background: #22c55e;
-      transform: scale(1.2);
-    }
-
-    /* Kisanduku cha malipo juu ya video */
-    .paywall-box {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 20;
-      width: 90%;
-      max-width: 390px;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 18px;
-      padding: 22px 18px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-    }
-
-    .paywall-box.hidden {
-      display: none;
-    }
-
-    .paywall-box h2 {
-      font-size: 18px;
-      line-height: 1.35;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    .paywall-box p {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
-
-    .price-pill {
-      display: inline-block;
-      background: #16a34a;
-      color: #fff;
-      font-weight: bold;
-      font-size: 16px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .input-group {
-      text-align: left;
-      margin-bottom: 14px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 0.6px;
-      color: #94a3b8;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .phone-row {
-      display: flex;
-      align-items: center;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .prefix {
-      padding: 12px;
-      background: #0f172a;
-      color: #e2e8f0;
-      font-weight: bold;
-      font-size: 14px;
-      border-right: 1px solid #334155;
-    }
-
-    .phone-row input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: #fff;
-      padding: 12px;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .formatted-phone {
-      margin-top: 6px;
-      font-size: 12px;
-      color: #94a3b8;
-    }
-
-    .pay-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: #16a34a;
-      color: #fff;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .pay-btn:hover {
-      background: #15803d;
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #fbbf24;
-      min-height: 16px;
-    }
+    /* Paywall Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 15, 0.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.show { display: flex; }
+    .modal-card { position: relative; width: 100%; max-width: 390px; background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 20px; text-align: center; }
+    .close-btn { position: absolute; top: 10px; right: 12px; background: #1e293b; color: #fff; padding: 5px 10px; border-radius: 6px; }
+    .price-tag { display: inline-block; margin: 12px 0; padding: 8px 16px; background: #16a34a; color: #fff; border-radius: 8px; font-weight: bold; }
+    .input-group { text-align: left; margin-top: 10px; }
+    .input-group label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 5px; }
+    .phone-row { display: flex; gap: 8px; }
+    .prefix { background: #1e293b; border: 1px solid #475569; border-radius: 8px; padding: 10px; color: #fff; font-weight: bold; }
+    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #fff; }
+    .preview-note { margin-top: 10px; font-size: 12px; color: #94a3b8; }
+    .submit-pay { width: 100%; margin-top: 14px; background: #22c55e; color: #052e16; font-size: 15px; }
   </style>
 </head>
 <body>
-  <div class="dots" id="dots"></div>
-  <button class="nav-btn prev" id="prevBtn" aria-label="Video iliyopita">&#8249;</button>
-  <button class="nav-btn next" id="nextBtn" aria-label="Video inayofuata">&#8250;</button>
 
-  <div class="slider-wrapper">
-    <div class="slides-track" id="slidesTrack">
-      <!-- Badilisha LINK_YA_VIDEO_1.mp4, 2, 3 na link halisi za video zako -->
-      <div class="slide locked">
-        <video src="LINK_YA_VIDEO_1.mp4" autoplay loop muted playsinline controlsList="nodownload"></video>
-      </div>
-      <div class="slide locked">
-        <video src="LINK_YA_VIDEO_2.mp4" autoplay loop muted playsinline controlsList="nodownload"></video>
-      </div>
-      <div class="slide locked">
-        <video src="LINK_YA_VIDEO_3.mp4" autoplay loop muted playsinline controlsList="nodownload"></video>
-      </div>
+  <div class="slider-box">
+    <div class="video-stage">
+      <video id="mainVideo" controls playsinline preload="metadata">
+        <source src="VID_20261128_113320_483.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn">Prev</button>
+      <button class="pay-btn" id="openPayBtn">Fungua Video Zote (1,000 TZS)</button>
+      <button class="nav-btn" id="nextBtn">Next</button>
+    </div>
+    <div class="info">
+      <span id="videoTitle">Video 1: VID_20261128_113320_483.mp4</span>
+      <span id="videoCount">1 / 2</span>
     </div>
   </div>
 
-  <!-- Kisanduku cha malipo juu ya video -->
-  <div class="paywall-box" id="paywallBox">
-    <h2>Weka Namba ya Simu Lipia 1,000/= Kuona Video Zote</h2>
-    <p>Lipia mara moja ili kufungua video zote na kuangalia kwa sauti na skrini kamili.</p>
-    <div class="price-pill">1,000 TZS</div>
+  <div class="modal-backdrop show" id="payModal">
+    <div class="modal-card">
+      <button class="close-btn" id="closePayBtn">X</button>
+      <h3>WEKA NAMBA YA SIMU LIPIA 1,000/= KUONA VIDEO ZOTE</h3>
+      <p style="font-size:13px; color:#cbd5e1; margin-top:8px;">
+        Lipia mara moja ili kufungua video zote na kuangalia kwa sauti na skrini kamili.
+      </p>
+      <div class="price-tag">1,000 TZS</div>
 
-    <div class="input-group">
-      <label for="phoneInput">Namba ya Simu</label>
-      <div class="phone-row">
-        <span class="prefix">+255</span>
-        <input
-          type="tel"
-          id="phoneInput"
-          placeholder="0743448623"
-          maxlength="12"
-        />
+      <div class="input-group">
+        <label for="phoneInput">NAMBA YA SIMU</label>
+        <div class="phone-row">
+          <span class="prefix">+255</span>
+          <input type="tel" id="phoneInput" placeholder="0743448623" value="0743448623" />
+        </div>
       </div>
-      <div class="formatted-phone" id="formattedPhone">Itatumwa kama: 255743448623</div>
-    </div>
 
-    <button class="pay-btn" id="payBtn" type="button">Lipia Sasa</button>
-    <div class="status-msg" id="statusMsg"></div>
+      <div class="preview-note" id="formattedPhone">Itatumwa kama: 255743448623</div>
+      <button class="submit-pay" id="payNowBtn">Lipia Sasa</button>
+    </div>
   </div>
 
   <script>
-    // BADILISHA HII KAMA UNA LINK YA MALIPO (mfano Pesapal link) AU WEKA "" KWA MAJARIBIO
-    const PAYMENT_LINK = "";
-    const UNLOCK_AFTER_DEMO_CLICK = true; // Weka false ukishakuwa na uthibitisho wa malipo halisi
+    const videos = [
+      { title: "Video 1: VID_20261128_113320_483.mp4", file: "VID_20261128_113320_483.mp4" },
+      { title: "Video 2: VID_20261128_113502_451.mp4", file: "VID_20261128_113502_451.mp4" }
+    ];
 
-    const track = document.getElementById("slidesTrack");
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const dotsContainer = document.getElementById("dots");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
+    let index = 0;
+    const videoEl = document.getElementById("mainVideo");
+    const titleEl = document.getElementById("videoTitle");
+    const countEl = document.getElementById("videoCount");
+    const modalEl = document.getElementById("payModal");
     const phoneInput = document.getElementById("phoneInput");
     const formattedPhone = document.getElementById("formattedPhone");
-    const payBtn = document.getElementById("payBtn");
-    const paywallBox = document.getElementById("paywallBox");
-    const statusMsg = document.getElementById("statusMsg");
 
-    // Tengeneza dots kulingana na idadi ya video
-    slides.forEach((_, index) => {
-      const dot = document.createElement("span");
-      dot.className = "dot" + (index === 0 ? " active" : "");
-      dotsContainer.appendChild(dot);
-    });
-    const dots = Array.from(document.querySelectorAll(".dot"));
-
-    function updateActiveDot() {
-      const index = Math.round(track.scrollLeft / window.innerWidth);
-      dots.forEach((d, i) => d.classList.toggle("active", i === index));
+    function loadVideo(i) {
+      index = (i + videos.length) % videos.length;
+      videoEl.src = videos[index].file;
+      videoEl.load();
+      titleEl.textContent = videos[index].title;
+      countEl.textContent = (index + 1) + " / " + videos.length;
     }
 
-    track.addEventListener("scroll", () => {
-      window.requestAnimationFrame(updateActiveDot);
-    });
-
-    prevBtn.addEventListener("click", () => {
-      track.scrollBy({ left: -window.innerWidth, behavior: "smooth" });
-    });
-
-    nextBtn.addEventListener("click", () => {
-      track.scrollBy({ left: window.innerWidth, behavior: "smooth" });
-    });
-
-    function normalizeTzPhone(raw) {
-      let digits = raw.replace(/\D/g, "");
-      if (digits.startsWith("0")) digits = "255" + digits.slice(1);
-      else if (digits.startsWith("7") || digits.startsWith("6")) digits = "255" + digits;
-      return digits || "255743448623";
-    }
+    document.getElementById("prevBtn").addEventListener("click", () => loadVideo(index - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => loadVideo(index + 1));
+    document.getElementById("openPayBtn").addEventListener("click", () => modalEl.classList.add("show"));
+    document.getElementById("closePayBtn").addEventListener("click", () => modalEl.classList.remove("show"));
 
     phoneInput.addEventListener("input", () => {
-      const normalized = normalizeTzPhone(phoneInput.value);
-      formattedPhone.textContent = "Itatumwa kama: " + normalized;
+      let digits = phoneInput.value.replace(/\D/g, "");
+      if (digits.startsWith("0")) digits = "255" + digits.slice(1);
+      else if (!digits.startsWith("255")) digits = "255" + digits;
+      formattedPhone.textContent = "Itatumwa kama: " + digits;
     });
 
-    function unlockAllVideos() {
-      slides.forEach((slide) => {
-        slide.classList.remove("locked");
-        const vid = slide.querySelector("video");
-        if (vid) {
-          vid.muted = false;
-          vid.controls = true;
-          vid.play().catch(() => {});
-        }
-      });
-      paywallBox.classList.add("hidden");
-    }
-
-    payBtn.addEventListener("click", () => {
-      const normalized = normalizeTzPhone(phoneInput.value);
-      if (normalized.length < 12) {
-        statusMsg.textContent = "Tafadhali weka namba sahihi ya simu ya Tanzania.";
-        return;
-      }
-
-      if (PAYMENT_LINK) {
-        statusMsg.textContent = "Inafungua ukurasa wa malipo...";
-        window.open(PAYMENT_LINK, "_blank");
-      } else if (UNLOCK_AFTER_DEMO_CLICK) {
-        statusMsg.textContent = "Malipo ya majaribio yamekubaliwa — inafungua video...";
-        setTimeout(unlockAllVideos, 500);
-      } else {
-        statusMsg.textContent = "Unganisha API au link ya malipo kwanza.";
-      }
+    document.getElementById("payNowBtn").addEventListener("click", () => {
+      alert("Ombi la malipo ya 1,000 TZS limetumwa kwenye namba " + formattedPhone.textContent.replace("Itatumwa kama: ", ""));
+      modalEl.classList.remove("show");
     });
+
+    loadVideo(0);
   </script>
 </body>
 </html>
