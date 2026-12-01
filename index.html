@@ -78,81 +78,13 @@
       padding: 12px;
     }
 
-    /* 1. FEATURED TOP BOX (LANDSCAPE 16:9 FULL WIDTH) */
-    .featured-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 12px;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.15s ease;
-    }
-
-    .featured-card:active {
-      transform: scale(0.99);
-    }
-
-    .featured-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #121218;
-      overflow: hidden;
-    }
-
-    .featured-thumb video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* ALAMA YA PREMIUM YA KIFALME KWA PEMBENI */
-    .premium-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: linear-gradient(135deg, #221705, #120d06);
-      color: #ffd15c;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 209, 92, 0.55);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
-      z-index: 3;
-    }
-
-    .premium-badge svg {
-      width: 12px;
-      height: 12px;
-      fill: #ffd15c;
-      flex-shrink: 0;
-    }
-
-    .featured-thumb .premium-badge {
-      font-size: 11px;
-      padding: 4px 10px;
-    }
-
-    .featured-thumb .premium-badge svg {
-      width: 13px;
-      height: 13px;
-    }
-
-    /* 2. INFO & WHATSAPP SUPPORT BAR */
+    /* 1. INFO & WHATSAPP SUPPORT BAR (SASA IKO JUU YA MWANZO) */
     .info-support-box {
       background: linear-gradient(145deg, #171722, #12121a);
       border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 12px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -225,41 +157,72 @@
       color: var(--whatsapp);
     }
 
-    /* 3. GRID OF VIDEOS (2 COLUMNS, LANDSCAPE RECTANGLE 16:9) */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .video-card {
+    /* 2. FEATURED TOP BOX (LANDSCAPE 16:9 FULL WIDTH) */
+    .featured-card {
       background: var(--card);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
+      margin-bottom: 12px;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
+      position: relative;
       transition: transform 0.15s ease;
     }
 
-    .video-card:active {
-      transform: scale(0.98);
+    .featured-card:active {
+      transform: scale(0.99);
     }
 
-    .thumb-wrap {
+    .featured-thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #101017;
+      background: #121218;
       overflow: hidden;
     }
 
-    .thumb-wrap video {
+    .featured-thumb video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    /* ALAMA YA PREMIUM YA KIFALME KWA PEMBENI */
+    .premium-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #221705, #120d06);
+      color: #ffd15c;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 209, 92, 0.55);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      z-index: 3;
+    }
+
+    .premium-badge svg {
+      width: 12px;
+      height: 12px;
+      fill: #ffd15c;
+      flex-shrink: 0;
+    }
+
+    .featured-thumb .premium-badge {
+      font-size: 11px;
+      padding: 4px 10px;
+    }
+
+    .featured-thumb .premium-badge svg {
+      width: 13px;
+      height: 13px;
     }
 
     .duration-tag {
@@ -318,6 +281,66 @@
     .unlocked-text {
       color: var(--whatsapp);
       font-weight: 700;
+    }
+
+    /* 3. MISTARI MIWILI YA MAANDISHI (CHINI YA BOX KUBWA LA JUU) */
+    .section-banner {
+      background: linear-gradient(145deg, #171722, #12121a);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+    }
+
+    .banner-line-one {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ff4d79;
+      margin-bottom: 3px;
+      letter-spacing: 0.2px;
+    }
+
+    .banner-line-two {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* 4. GRID OF VIDEOS (2 COLUMNS, LANDSCAPE RECTANGLE 16:9) */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease;
+    }
+
+    .video-card:active {
+      transform: scale(0.98);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #101017;
+      overflow: hidden;
+    }
+
+    .thumb-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* MODALS (PAYMENT & FULLSCREEN PLAYER) */
@@ -525,10 +548,7 @@
   </header>
 
   <main class="container">
-    <!-- 1. BOX LA JUU (VIDEO YA MWANZO - LANDSCAPE 16:9) -->
-    <section id="featuredContainer"></section>
-
-    <!-- 2. MAELEZO MAFUPI + PROFILE NDOGO YA WHATSAPP (MSAADA) -->
+    <!-- 1. MAELEZO YA KUTAZAMA + PROFILE YA WHATSAPP (JUU YA MWANZO) -->
     <section class="info-support-box">
       <div class="info-text">
         <h3>Jinsi Ya Kutazama Video</h3>
@@ -544,7 +564,16 @@
       </a>
     </section>
 
-    <!-- 3. VIDEO ZINAZOFUATA MBILI-MBILI KUSHUKA CHINI (LANDSCAPE 16:9) -->
+    <!-- 2. BOX KUBWA LA JUU LENYE JINA LAKE (LANDSCAPE 16:9) -->
+    <section id="featuredContainer"></section>
+
+    <!-- 3. MISTARI MIWILI YA MAANDISHI (CHINI YA BOX KUBWA LA JUU) -->
+    <section class="section-banner">
+      <div class="banner-line-one">zote mpya ziko hapa</div>
+      <div class="banner-line-two">Video kali za wakubwa tu.</div>
+    </section>
+
+    <!-- 4. VIDEO ZINAZOFUATA MBILI-MBILI KUSHUKA CHINI (LANDSCAPE 16:9) -->
     <section class="video-grid" id="videoGrid"></section>
   </main>
 
@@ -592,7 +621,7 @@
     };
 
     // =========================================================
-    // 2. VIDEO YA JUU KABISA (BOX LA MWANZO - LANDSCAPE 16:9)
+    // 2. BOX KUBWA LA JUU LENYE JINA LAKE (LANDSCAPE 16:9)
     // =========================================================
     const FEATURED_VIDEO = {
       id: "top_featured",
