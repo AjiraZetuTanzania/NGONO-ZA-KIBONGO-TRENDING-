@@ -27,7 +27,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 48px;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -36,22 +36,22 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 11, 15, 0.92);
+      background: rgba(11, 11, 15, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--card-border);
-      padding: 12px 14px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.3px;
+      font-size: 16.5px;
+      letter-spacing: 0.4px;
     }
 
     .brand-dot {
@@ -62,33 +62,23 @@
       box-shadow: 0 0 10px var(--accent);
     }
 
-    .unlocked-counter {
-      font-size: 12px;
-      background: #1e1e2a;
-      border: 1px solid var(--card-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 12px;
+      padding: 14px 14px 20px;
     }
 
-    /* 1. INFO & WHATSAPP SUPPORT BAR (SASA IKO JUU YA MWANZO) */
+    /* 1. INFO & WHATSAPP SUPPORT BAR (JUU YA MWANZO) */
     .info-support-box {
       background: linear-gradient(145deg, #171722, #12121a);
       border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .info-text {
@@ -96,15 +86,15 @@
     }
 
     .info-text h3 {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .info-text p {
-      font-size: 12px;
-      line-height: 1.4;
+      font-size: 12.2px;
+      line-height: 1.45;
       color: var(--muted);
     }
 
@@ -123,8 +113,8 @@
 
     .wa-avatar {
       position: relative;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: var(--whatsapp);
       display: flex;
@@ -152,7 +142,7 @@
     }
 
     .wa-label {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--whatsapp);
     }
@@ -161,9 +151,9 @@
     .featured-card {
       background: var(--card);
       border: 1px solid var(--card-border);
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
       cursor: pointer;
       position: relative;
       transition: transform 0.15s ease;
@@ -191,8 +181,8 @@
     /* ALAMA YA PREMIUM YA KIFALME KWA PEMBENI */
     .premium-badge {
       position: absolute;
-      top: 8px;
-      left: 8px;
+      top: 9px;
+      left: 9px;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -227,28 +217,28 @@
 
     .duration-tag {
       position: absolute;
-      bottom: 6px;
-      right: 6px;
-      background: rgba(0, 0, 0, 0.75);
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.78);
       color: #fff;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 2px 7px;
+      border-radius: 5px;
       z-index: 2;
     }
 
     .card-info {
-      padding: 9px 10px 10px;
+      padding: 11px 12px 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .card-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
       color: #f4f4f8;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -257,14 +247,14 @@
     }
 
     .featured-card .card-title {
-      font-size: 14.5px;
+      font-size: 15px;
     }
 
     .card-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 11.2px;
       color: var(--muted);
     }
 
@@ -287,13 +277,13 @@
     .section-banner {
       background: linear-gradient(145deg, #171722, #12121a);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 18px;
     }
 
     .banner-line-one {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #ff4d79;
       margin-bottom: 3px;
@@ -301,26 +291,28 @@
     }
 
     .banner-line-two {
-      font-size: 13px;
+      font-size: 13.2px;
       font-weight: 700;
       color: #ffffff;
     }
 
-    /* 4. GRID OF VIDEOS (2 COLUMNS, LANDSCAPE RECTANGLE 16:9) */
+    /* 4. GRID OF VIDEOS (2 COLUMNS, NAFASI KUBWA KATI YA VYUMBA) */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      column-gap: 14px;
+      row-gap: 20px;
     }
 
     .video-card {
       background: var(--card);
       border: 1px solid var(--card-border);
-      border-radius: 12px;
+      border-radius: 15px;
       overflow: hidden;
       cursor: pointer;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.15s ease;
     }
 
@@ -331,7 +323,7 @@
     .thumb-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 10;
       background: #101017;
       overflow: hidden;
     }
@@ -544,7 +536,6 @@
       <span class="brand-dot"></span>
       <span>BONGO TRENDING</span>
     </div>
-    <div class="unlocked-counter" id="unlockedCounter">Zilizofunguliwa: 0</div>
   </header>
 
   <main class="container">
@@ -564,16 +555,16 @@
       </a>
     </section>
 
-    <!-- 2. BOX KUBWA LA JUU LENYE JINA LAKE (LANDSCAPE 16:9) -->
+    <!-- 2. BOX KUBWA LA JUU LENYE JINA LAKE -->
     <section id="featuredContainer"></section>
 
-    <!-- 3. MISTARI MIWILI YA MAANDISHI (CHINI YA BOX KUBWA LA JUU) -->
+    <!-- 3. MISTARI MIWILI YA MAANDISHI -->
     <section class="section-banner">
       <div class="banner-line-one">zote mpya ziko hapa</div>
       <div class="banner-line-two">Video kali za wakubwa tu.</div>
     </section>
 
-    <!-- 4. VIDEO ZINAZOFUATA MBILI-MBILI KUSHUKA CHINI (LANDSCAPE 16:9) -->
+    <!-- 4. VIDEO ZINAZOFUATA MBILI-MBILI KUSHUKA CHINI -->
     <section class="video-grid" id="videoGrid"></section>
   </main>
 
@@ -621,7 +612,7 @@
     };
 
     // =========================================================
-    // 2. BOX KUBWA LA JUU LENYE JINA LAKE (LANDSCAPE 16:9)
+    // 2. BOX KUBWA LA JUU LENYE JINA LAKE
     // =========================================================
     const FEATURED_VIDEO = {
       id: "top_featured",
@@ -632,7 +623,7 @@
     };
 
     // =========================================================
-    // 3. VIDEO 20 ZINAZOJIPANGA MBILI-MBILI CHINI (LANDSCAPE 16:9)
+    // 3. VIDEO 20 ZINAZOJIPANGA MBILI-MBILI CHINI
     // =========================================================
     const GRID_VIDEOS = [
       { id: "v_a", title: "Shoo ya mwalimu na mwanafunzi", file: "v1.mp4", duration: "00:42", views: "2.4K views" },
@@ -679,8 +670,6 @@
     }
 
     function renderAll() {
-      document.getElementById("unlockedCounter").textContent = `Zilizofunguliwa: ${unlockedSet.size}`;
-
       const isFeatUnlocked = unlockedSet.has(FEATURED_VIDEO.id);
       const featuredEl = document.getElementById("featuredContainer");
       featuredEl.innerHTML = `
