@@ -2,350 +2,881 @@
 <html lang="sw">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video Slider & Paywall</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bongo Trending Videos — Exclusive</title>
   <style>
+    :root {
+      --bg: #0b0b0f;
+      --card: #16161e;
+      --card-border: #262633;
+      --accent: #ff2e63;
+      --accent-hover: #e02253;
+      --gold: #f5b942;
+      --whatsapp: #25D366;
+      --text: #ffffff;
+      --muted: #a0a0b2;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background: #090d16;
-      color: #ffffff;
-      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 11, 15, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .unlocked-counter {
+      font-size: 12px;
+      background: #1e1e2a;
+      border: 1px solid var(--card-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
       padding: 12px;
     }
 
-    .slider-card {
-      width: 100%;
-      max-width: 400px;
-      background: #121a2a;
-      border: 1px solid #24324d;
-      border-radius: 16px;
+    /* 1. FEATURED LANDSCAPE BOX (TOP) */
+    .featured-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
-    }
-
-    .video-frame {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 74vh;
-      background: #000000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      margin-bottom: 12px;
+      cursor: pointer;
       position: relative;
+      transition: transform 0.15s ease;
     }
 
-    video {
+    .featured-card:active {
+      transform: scale(0.99);
+    }
+
+    .featured-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #121218;
+      overflow: hidden;
+    }
+
+    .featured-thumb video {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      background: #000000;
+      object-fit: cover;
       display: block;
     }
 
-    .controls-bar {
+    .badge-featured {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      z-index: 3;
+    }
+
+    /* 2. INFO & WHATSAPP SUPPORT BAR */
+    .info-support-box {
+      background: linear-gradient(145deg, #171722, #12121a);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 12px;
-      background: #172238;
+      gap: 12px;
     }
 
-    button {
-      border: none;
-      border-radius: 9px;
-      padding: 10px 14px;
+    .info-text {
+      flex: 1;
+    }
+
+    .info-text h3 {
+      font-size: 13.5px;
       font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.15s ease;
+      color: #fff;
+      margin-bottom: 3px;
     }
 
-    button:active {
+    .info-text p {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .info-text strong {
+      color: var(--gold);
+    }
+
+    .wa-support-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      gap: 4px;
+    }
+
+    .wa-avatar {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+      border: 2px solid #fff;
+    }
+
+    .wa-avatar svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .wa-online-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 11px;
+      height: 11px;
+      background: #00ff66;
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+    }
+
+    .wa-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--whatsapp);
+    }
+
+    /* 3. GRID OF VIDEOS (2 COLUMNS) */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease;
+    }
+
+    .video-card:active {
       transform: scale(0.98);
     }
 
-    .btn-nav {
-      background: #273756;
-      color: #ffffff;
-      min-width: 68px;
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #101017;
+      overflow: hidden;
     }
 
-    .btn-unlock {
-      flex: 1;
-      background: #16a34a;
-      color: #ffffff;
-      font-size: 13px;
+    .thumb-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .meta-bar {
+    /* LOCK OVERLAY */
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 10%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      z-index: 2;
+      transition: opacity 0.2s ease;
+    }
+
+    .lock-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 46, 99, 0.92);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px 14px;
-      font-size: 13px;
-      color: #cbd5e1;
-      background: #121a2a;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(255, 46, 99, 0.5);
     }
 
-    .video-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .lock-circle svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
     }
 
-    .video-counter {
+    .price-pill {
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 11px;
       font-weight: 700;
-      color: #4ade80;
-      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    /* Paywall Modal */
-    .modal-overlay {
+    .unlocked-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(37, 211, 102, 0.92);
+      color: #071b0e;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .duration-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      z-index: 2;
+    }
+
+    .card-info {
+      padding: 9px 10px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #f4f4f8;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .featured-card .card-title {
+      font-size: 14.5px;
+    }
+
+    /* MODALS (PAYMENT & FULLSCREEN PLAYER) */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.84);
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
     }
 
-    .modal-overlay.active {
+    .modal-backdrop.active {
       display: flex;
     }
 
     .modal-box {
-      position: relative;
+      background: #171721;
+      border: 1px solid #2c2c3d;
+      border-radius: 18px;
       width: 100%;
-      max-width: 380px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 16px;
+      max-width: 400px;
       padding: 20px;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      position: relative;
+      animation: popIn 0.18s ease-out;
     }
 
-    .btn-close {
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: #1e293b;
-      color: #f8fafc;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 13px;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #252534;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-lock-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(255, 46, 99, 0.16);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .modal-lock-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--accent);
     }
 
     .modal-title {
+      text-align: center;
       font-size: 17px;
-      line-height: 1.35;
-      margin-top: 6px;
-      color: #ffffff;
+      font-weight: 800;
+      margin-bottom: 6px;
     }
 
-    .modal-desc {
-      margin-top: 8px;
+    .modal-sub {
+      text-align: center;
       font-size: 13px;
-      line-height: 1.45;
-      color: #cbd5e1;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
     }
 
-    .price-badge {
-      display: inline-block;
-      margin: 14px 0 6px;
-      padding: 8px 18px;
-      background: #16a34a;
-      color: #ffffff;
-      border-radius: 999px;
+    .modal-sub span {
+      color: var(--gold);
       font-weight: 700;
-      font-size: 15px;
     }
 
-    .field-group {
-      margin-top: 12px;
-      text-align: left;
+    .input-group {
+      margin-bottom: 12px;
     }
 
-    .field-group label {
+    .input-group label {
       display: block;
       font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 6px;
-      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
     }
 
-    .phone-wrap {
-      display: flex;
-      gap: 8px;
-    }
-
-    .country-code {
-      background: #1e293b;
-      border: 1px solid #475569;
-      border-radius: 9px;
-      padding: 10px 12px;
-      color: #ffffff;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-    }
-
-    input[type="tel"] {
+    .input-group input {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #ffffff;
-      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #303044;
+      background: #0f0f16;
+      color: #fff;
+      font-size: 15px;
       outline: none;
     }
 
-    input[type="tel"]:focus {
-      border-color: #22c55e;
+    .input-group input:focus {
+      border-color: var(--accent);
     }
 
-    .phone-preview {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #94a3b8;
-    }
-
-    .btn-pay-submit {
+    .pay-btn {
       width: 100%;
-      margin-top: 14px;
-      padding: 12px;
-      background: #22c55e;
-      color: #052e16;
+      padding: 13px;
+      border: none;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
       font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .pay-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .pay-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 12.5px;
+      text-align: center;
+      line-height: 1.4;
+      min-height: 18px;
+    }
+
+    .status-msg.error { color: #ff6b81; }
+    .status-msg.info { color: var(--gold); }
+    .status-msg.success { color: var(--whatsapp); }
+
+    /* PLAYER MODAL */
+    .player-box {
+      background: #000;
+      border: 1px solid #2b2b3a;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .player-header {
+      padding: 12px 14px;
+      background: #14141d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .player-header h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .player-close {
+      background: #272736;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .player-box video {
+      width: 100%;
+      max-height: 76vh;
+      display: block;
+      background: #000;
     }
   </style>
 </head>
 <body>
 
-  <main class="slider-card">
-    <div class="video-frame">
-      <video id="sliderVideo" controls playsinline preload="metadata">
-        <source src="VID_20261128_113320_483.mp4" type="video/mp4" />
-      </video>
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>BONGO TRENDING</span>
     </div>
+    <div class="unlocked-counter" id="unlockedCounter">Zilizofunguliwa: 0</div>
+  </header>
 
-    <div class="controls-bar">
-      <button type="button" class="btn-nav" id="prevVideoBtn">Prev</button>
-      <button type="button" class="btn-unlock" id="openPaywallBtn">Fungua Video Zote (1,000 TZS)</button>
-      <button type="button" class="btn-nav" id="nextVideoBtn">Next</button>
-    </div>
+  <main class="container">
+    <!-- 1. BOX LA JUU (VIDEO YA MWANZO - LANDSCAPE) -->
+    <section id="featuredContainer"></section>
 
-    <div class="meta-bar">
-      <span class="video-name" id="currentVideoLabel">Video 1: VID_20261128_113320_483.mp4</span>
-      <span class="video-counter" id="videoCounter">1 / 2</span>
-    </div>
+    <!-- 2. MAELEZO MAFUPI + PROFILE NDOGO YA WHATSAPP (MSAADA) -->
+    <section class="info-support-box">
+      <div class="info-text">
+        <h3>Jinsi Ya Kutazama Video</h3>
+        <p>Gusa video yoyote yenye kufuli, lipia <strong>TZS 1,000</strong> tu kwa namba yako ya simu na video itafunguka papo hapo.</p>
+      </div>
+      <!-- BADILI NAMBA YA WHATSAPP HAPA CHINI (mfano: 255712345678) -->
+      <a class="wa-support-btn" id="whatsappLink" href="https://wa.me/255700000000?text=Habari%2C%20nahitaji%20msaada%20kuhusu%20video" target="_blank" rel="noopener">
+        <div class="wa-avatar">
+          <svg viewBox="0 0 32 32"><path d="M16.01 3.2c-7.06 0-12.8 5.73-12.8 12.79 0 2.25.59 4.45 1.71 6.39L3.1 28.8l6.59-1.73a12.76 12.76 0 0 0 6.32 1.68h.01c7.06 0 12.8-5.73 12.8-12.79 0-3.42-1.33-6.63-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2zm0 23.38h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-3.91 1.03 1.04-3.81-.25-.4a10.57 10.57 0 0 1-1.62-5.66c0-5.85 4.76-10.61 10.62-10.61 2.84 0 5.5 1.11 7.5 3.11a10.54 10.54 0 0 1 3.11 7.51c0 5.85-4.77 10.61-10.61 10.61zm5.82-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
+          <span class="wa-online-dot"></span>
+        </div>
+        <span class="wa-label">Msaada</span>
+      </a>
+    </section>
+
+    <!-- 3. VIDEO ZINAZOFUATA MBILI-MBILI KUSHUKA CHINI -->
+    <section class="video-grid" id="videoGrid"></section>
   </main>
 
-  <div class="modal-overlay" id="paywallModal" aria-hidden="true">
+  <!-- MODAL YA MALIPO (TSH 1,000 KWA KILA VIDEO) -->
+  <div class="modal-backdrop" id="payModal">
     <div class="modal-box">
-      <button type="button" class="btn-close" id="closePaywallBtn" title="Funga">X</button>
-      <h2 class="modal-title">WEKA NAMBA YA SIMU LIPIA 1,000/= KUONA VIDEO ZOTE</h2>
-      <p class="modal-desc">
-        Lipia mara moja ili kufungua video zote na kuangalia kwa sauti na skrini kamili.
-      </p>
-      <div class="price-badge">1,000 TZS</div>
+      <button class="close-btn" id="closePayModal">&times;</button>
+      <div class="modal-lock-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7z"/></svg>
+      </div>
+      <h2 class="modal-title" id="payVideoTitle">Fungua Video Hii</h2>
+      <p class="modal-sub">Lipia <span>TZS 1,000</span> pekee kutazama video hii kamili sasa hivi.</p>
 
-      <div class="field-group">
-        <label for="customerPhone">NAMBA YA SIMU</label>
-        <div class="phone-wrap">
-          <span class="country-code">+255</span>
-          <input type="tel" id="customerPhone" placeholder="0743448623" value="0743448623" />
-        </div>
+      <div class="input-group">
+        <label for="phoneInput">Namba ya Simu ya Malipo (M-Pesa / Tigo Pesa / Airtel Money)</label>
+        <input type="tel" id="phoneInput" placeholder="Mfano: 0712345678" maxlength="13" />
       </div>
 
-      <div class="phone-preview" id="phonePreview">Itatumwa kama: 255743448623</div>
-      <button type="button" class="btn-pay-submit" id="confirmPayBtn">Lipia Sasa</button>
+      <button class="pay-btn" id="submitPayBtn">Lipia TZS 1,000 Sasa</button>
+      <div class="status-msg" id="payStatus"></div>
+    </div>
+  </div>
+
+  <!-- MODAL YA KUCHEZA VIDEO ILIYOFUNGULIWA -->
+  <div class="modal-backdrop" id="playerModal">
+    <div class="player-box">
+      <div class="player-header">
+        <h4 id="playerTitle">Video</h4>
+        <button class="player-close" id="closePlayerModal">Funga ✕</button>
+      </div>
+      <video id="activePlayer" controls playsinline></video>
     </div>
   </div>
 
   <script>
-    const videoList = [
-      {
-        label: "Video 1: VID_20261128_113320_483.mp4",
-        src: "VID_20261128_113320_483.mp4"
-      },
-      {
-        label: "Video 2: VID_20261128_113502_451.mp4",
-        src: "VID_20261128_113502_451.mp4"
-      }
+    // =========================================================
+    // 1. MIPANGILIO YA SNIPPE & WHATSAPP (WEKA TAARIFA ZAKO HAPA)
+    // =========================================================
+    const CONFIG = {
+      SNIPPE_API_KEY: "WEKA_SNIPPE_API_KEY_YAKO_HAPA",
+      SNIPPE_CREATE_URL: "https://api.snippe.sh/v1/payments",
+      SNIPPE_STATUS_URL: "https://api.snippe.sh/v1/payments/",
+      AMOUNT_TZS: 1000,
+      WHATSAPP_NUMBER: "255700000000" // Badili iwe namba yako ya WhatsApp bila +
+    };
+
+    // =========================================================
+    // 2. VIDEO YA JUU KABISA (LANDSCAPE - BOX LA MWANZO)
+    // =========================================================
+    const FEATURED_VIDEO = {
+      id: "top_featured",
+      title: "Video Maalum Ya Wiki — Full Exclusive",
+      file: "top_video.mp4", // Badili iwe jina la video yako ya 67.2MB
+      duration: "01:15"
+    };
+
+    // =========================================================
+    // 3. VIDEO 20 ZINAZOJIPANGA MBILI-MBILI CHINI (BILA NAMBA)
+    // Badili 'file' na 'title' kadri video zako zinavyokamilika
+    // =========================================================
+    const GRID_VIDEOS = [
+      { id: "v_a", title: "Shoo ya mwalimu na mwanafunzi", file: "v1.mp4", duration: "00:42" },
+      { id: "v_b", title: "Kioo cha chumbani usiku", file: "v2.mp4", duration: "00:40" },
+      { id: "v_c", title: "Mgeni wa jioni sebuleni", file: "v3.mp4", duration: "00:45" },
+      { id: "v_d", title: "Safari ya ghafla hotelini", file: "v4.mp4", duration: "00:39" },
+      { id: "v_e", title: "Siri ya ofisini baada ya kazi", file: "v5.mp4", duration: "00:41" },
+      { id: "v_f", title: "Mazoezi ya asubuhi gym", file: "v6.mp4", duration: "00:40" },
+      { id: "v_g", title: "Mke wa jirani alivyokuja", file: "v7.mp4", duration: "00:44" },
+      { id: "v_h", title: "Sherehe ya birthday ilivyozidi", file: "v8.mp4", duration: "00:40" },
+      { id: "v_i", title: "Mwanafunzi wa chuo hostel", file: "v9.mp4", duration: "00:43" },
+      { id: "v_j", title: "Usiku wa mvua Dar es Salaam", file: "v10.mp4", duration: "00:40" },
+      { id: "v_k", title: "Dada wa kazi alipobaki peke yake", file: "v11.mp4", duration: "00:41" },
+      { id: "v_l", title: "Mkutano wa siri beach", file: "v12.mp4", duration: "00:40" },
+      { id: "v_m", title: "Bosi na katibu wake", file: "v13.mp4", duration: "00:42" },
+      { id: "v_n", title: "Kipindi cha usiku live", file: "v14.mp4", duration: "00:40" },
+      { id: "v_o", title: "Mrembo wa Sinza alivyotokea", file: "v15.mp4", duration: "00:39" },
+      { id: "v_p", title: "Dereva na abiria wa VIP", file: "v16.mp4", duration: "00:41" },
+      { id: "v_q", title: "Chumba namba 12 lodge", file: "v17.mp4", duration: "00:40" },
+      { id: "v_r", title: "Mchezo wa kujificha ndani", file: "v18.mp4", duration: "00:44" },
+      { id: "v_s", title: "Zawadi ya valentine chumbani", file: "v19.mp4", duration: "00:40" },
+      { id: "v_t", title: "Fainali ya usiku wa leo", file: "v20.mp4", duration: "00:42" }
     ];
 
-    let currentIndex = 0;
+    // =========================================================
+    // 4. MFUMO WA KUFUNGUA VIDEO NA KUHIFADHI MALIPO
+    // =========================================================
+    const STORAGE_KEY = "bongo_unlocked_videos_v1";
+    let unlockedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let selectedVideo = null;
+    let pollTimer = null;
 
-    const videoEl = document.getElementById("sliderVideo");
-    const labelEl = document.getElementById("currentVideoLabel");
-    const counterEl = document.getElementById("videoCounter");
-    const modalEl = document.getElementById("paywallModal");
-    const phoneInput = document.getElementById("customerPhone");
-    const phonePreview = document.getElementById("phonePreview");
+    document.getElementById("whatsappLink").href =
+      `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent("Habari, nahitaji msaada kuhusu kutazama video")}`;
 
-    function renderVideo(newIndex) {
-      currentIndex = (newIndex + videoList.length) % videoList.length;
-      const item = videoList[currentIndex];
-      videoEl.src = item.src;
-      videoEl.load();
-      labelEl.textContent = item.label;
-      counterEl.textContent = (currentIndex + 1) + " / " + videoList.length;
+    function saveUnlocked(videoId) {
+      unlockedSet.add(videoId);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...unlockedSet]));
+      renderAll();
     }
 
-    function formatPhoneNumber(rawValue) {
-      let digits = rawValue.replace(/\D/g, "");
-      if (digits.startsWith("0")) {
-        digits = "255" + digits.slice(1);
-      } else if (digits && !digits.startsWith("255")) {
-        digits = "255" + digits;
+    function lockIconSVG() {
+      return `<svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7z"/></svg>`;
+    }
+
+    function renderAll() {
+      document.getElementById("unlockedCounter").textContent = `Zilizofunguliwa: ${unlockedSet.size}`;
+
+      // Render Featured Landscape Box
+      const isFeatUnlocked = unlockedSet.has(FEATURED_VIDEO.id);
+      const featuredEl = document.getElementById("featuredContainer");
+      featuredEl.innerHTML = `
+        <div class="featured-card" onclick="handleVideoClick('${FEATURED_VIDEO.id}')">
+          <div class="featured-thumb">
+            <span class="badge-featured">Mpya Leo</span>
+            <video src="${FEATURED_VIDEO.file}" muted playsinline preload="metadata"></video>
+            ${
+              isFeatUnlocked
+                ? `<span class="unlocked-badge">IMEFUNGULIWA</span>`
+                : `<div class="lock-overlay">
+                    <div class="lock-circle">${lockIconSVG()}</div>
+                    <span class="price-pill">Lipia TZS 1,000 Kutazama</span>
+                  </div>`
+            }
+            <span class="duration-tag">${FEATURED_VIDEO.duration}</span>
+          </div>
+          <div class="card-info">
+            <div class="card-title">${FEATURED_VIDEO.title}</div>
+          </div>
+        </div>
+      `;
+
+      // Render 2-Column Grid
+      const gridEl = document.getElementById("videoGrid");
+      gridEl.innerHTML = GRID_VIDEOS.map((v) => {
+        const unlocked = unlockedSet.has(v.id);
+        return `
+          <article class="video-card" onclick="handleVideoClick('${v.id}')">
+            <div class="thumb-wrap">
+              <video src="${v.file}" muted playsinline preload="metadata"></video>
+              ${
+                unlocked
+                  ? `<span class="unlocked-badge">WAZI</span>`
+                  : `<div class="lock-overlay">
+                      <div class="lock-circle">${lockIconSVG()}</div>
+                      <span class="price-pill">TZS 1,000</span>
+                    </div>`
+              }
+              <span class="duration-tag">${v.duration}</span>
+            </div>
+            <div class="card-info">
+              <div class="card-title">${v.title}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function findVideoById(id) {
+      if (FEATURED_VIDEO.id === id) return FEATURED_VIDEO;
+      return GRID_VIDEOS.find((item) => item.id === id);
+    }
+
+    function handleVideoClick(id) {
+      const video = findVideoById(id);
+      if (!video) return;
+
+      if (unlockedSet.has(video.id)) {
+        openPlayer(video);
+      } else {
+        openPaymentModal(video);
       }
-      return digits || "255743448623";
     }
 
-    document.getElementById("prevVideoBtn").addEventListener("click", () => {
-      renderVideo(currentIndex - 1);
-    });
+    // =========================================================
+    // 5. PLAYER MODAL
+    // =========================================================
+    const playerModal = document.getElementById("playerModal");
+    const activePlayer = document.getElementById("activePlayer");
 
-    document.getElementById("nextVideoBtn").addEventListener("click", () => {
-      renderVideo(currentIndex + 1);
-    });
+    function openPlayer(video) {
+      document.getElementById("playerTitle").textContent = video.title;
+      activePlayer.src = video.file;
+      playerModal.classList.add("active");
+      activePlayer.play().catch(() => {});
+    }
 
-    document.getElementById("openPaywallBtn").addEventListener("click", () => {
-      modalEl.classList.add("active");
-      modalEl.setAttribute("aria-hidden", "false");
-    });
+    document.getElementById("closePlayerModal").onclick = () => {
+      activePlayer.pause();
+      activePlayer.src = "";
+      playerModal.classList.remove("active");
+    };
 
-    document.getElementById("closePaywallBtn").addEventListener("click", () => {
-      modalEl.classList.remove("active");
-      modalEl.setAttribute("aria-hidden", "true");
-    });
+    // =========================================================
+    // 6. PAYMENT MODAL & SNIPPE USSD PUSH
+    // =========================================================
+    const payModal = document.getElementById("payModal");
+    const payStatus = document.getElementById("payStatus");
+    const submitPayBtn = document.getElementById("submitPayBtn");
 
-    phoneInput.addEventListener("input", () => {
-      phonePreview.textContent = "Itatumwa kama: " + formatPhoneNumber(phoneInput.value);
-    });
+    function openPaymentModal(video) {
+      selectedVideo = video;
+      document.getElementById("payVideoTitle").textContent = video.title;
+      payStatus.textContent = "";
+      payStatus.className = "status-msg";
+      submitPayBtn.disabled = false;
+      submitPayBtn.textContent = "Lipia TZS 1,000 Sasa";
+      payModal.classList.add("active");
+    }
 
-    document.getElementById("confirmPayBtn").addEventListener("click", () => {
-      const formatted = formatPhoneNumber(phoneInput.value);
-      alert("Ombi la malipo ya 1,000 TZS limetumwa kwenye namba " + formatted);
-      modalEl.classList.remove("active");
-      modalEl.setAttribute("aria-hidden", "true");
-    });
+    document.getElementById("closePayModal").onclick = () => {
+      if (pollTimer) clearInterval(pollTimer);
+      payModal.classList.remove("active");
+    };
 
-    renderVideo(0);
+    function formatPhoneTZ(raw) {
+      let digits = raw.replace(/\D/g, "");
+      if (digits.startsWith("0")) digits = "255" + digits.slice(1);
+      if (!digits.startsWith("255") && digits.length === 9) digits = "255" + digits;
+      return digits;
+    }
+
+    submitPayBtn.onclick = async () => {
+      if (!selectedVideo) return;
+      const phone = formatPhoneTZ(document.getElementById("phoneInput").value);
+      if (phone.length < 12) {
+        payStatus.textContent = "Tafadhali weka namba sahihi ya simu (mfano 0712345678).";
+        payStatus.className = "status-msg error";
+        return;
+      }
+
+      submitPayBtn.disabled = true;
+      submitPayBtn.textContent = "Inatuma ombi la malipo...";
+      payStatus.textContent = "Subiri menu ya PIN kwenye simu yako...";
+      payStatus.className = "status-msg info";
+
+      try {
+        const res = await fetch(CONFIG.SNIPPE_CREATE_URL, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${CONFIG.SNIPPE_API_KEY}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            payment_type: "mobile",
+            details: {
+              amount: CONFIG.AMOUNT_TZS,
+              currency: "TZS"
+            },
+            phone_number: phone,
+            customer: {
+              firstname: "Mtazamaji",
+              lastname: "VIP",
+              email: "viewer@bongotrending.online"
+            },
+            metadata: {
+              video_id: selectedVideo.id,
+              video_title: selectedVideo.title
+            }
+          })
+        });
+
+        const data = await res.json();
+        const ref = data?.data?.reference || data?.reference;
+
+        if (!res.ok || !ref) {
+          throw new Error(data?.message || "Imeshindwa kuanzisha malipo. Jaribu tena.");
+        }
+
+        payStatus.textContent = "Weka PIN yako kwenye simu kuthibitisha malipo ya TZS 1,000...";
+        submitPayBtn.textContent = "Inasubiri uthibitisho...";
+        startPollingStatus(ref, selectedVideo);
+
+      } catch (err) {
+        payStatus.textContent = err.message;
+        payStatus.className = "status-msg error";
+        submitPayBtn.disabled = false;
+        submitPayBtn.textContent = "Jaribu Tena Kulipia";
+      }
+    };
+
+    function startPollingStatus(reference, videoObj) {
+      if (pollTimer) clearInterval(pollTimer);
+      let attempts = 0;
+
+      pollTimer = setInterval(async () => {
+        attempts++;
+        if (attempts > 30) {
+          clearInterval(pollTimer);
+          payStatus.textContent = "Muda wa kuthibitisha umeisha. Kama umelipa, bonyeza tena au wasiliana nasi WhatsApp.";
+          payStatus.className = "status-msg error";
+          submitPayBtn.disabled = false;
+          submitPayBtn.textContent = "Lipia TZS 1,000 Sasa";
+          return;
+        }
+
+        try {
+          const check = await fetch(`${CONFIG.SNIPPE_STATUS_URL}${reference}`, {
+            headers: {
+              "Authorization": `Bearer ${CONFIG.SNIPPE_API_KEY}`
+            }
+          });
+          const statusData = await check.json();
+          const state = (statusData?.data?.status || statusData?.status || "").toLowerCase();
+
+          if (state === "completed" || state === "paid" || state === "success") {
+            clearInterval(pollTimer);
+            payStatus.textContent = "Malipo yamefanikiwa! Inafungua video...";
+            payStatus.className = "status-msg success";
+            saveUnlocked(videoObj.id);
+            setTimeout(() => {
+              payModal.classList.remove("active");
+              openPlayer(videoObj);
+            }, 700);
+          } else if (state === "failed" || state === "cancelled") {
+            clearInterval(pollTimer);
+            payStatus.textContent = "Malipo hayakukamilika. Tafadhali jaribu tena.";
+            payStatus.className = "status-msg error";
+            submitPayBtn.disabled = false;
+            submitPayBtn.textContent = "Jaribu Tena Kulipia";
+          }
+        } catch (e) {
+          // Endelea kusubiri kimya kimya
+        }
+      }, 3000);
+    }
+
+    // Anza kuonyesha ukurasa
+    renderAll();
   </script>
 </body>
 </html>
