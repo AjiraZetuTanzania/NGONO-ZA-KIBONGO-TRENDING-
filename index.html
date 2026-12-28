@@ -1,894 +1,385 @@
-<!DOCTYPE html>
-<html lang="sw">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bongo Trending Videos — Exclusive</title>
-  <style>
-    :root {
-      --bg: #0b0b0f;
-      --card: #16161e;
-      --card-border: #262633;
-      --accent: #ff2e63;
-      --accent-hover: #e02253;
-      --gold: #f5b942;
-      --whatsapp: #25D366;
-      --text: #ffffff;
-      --muted: #a0a0b2;
-    }
-
-    * {
-      box-sizing: border-box;
+<!-- ... existing code ... -->
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b0f19;
+      color: #f8fafc;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding-bottom: 48px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* TOP BAR */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 11, 15, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 13px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 800;
-      font-size: 16.5px;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 14px 14px 20px;
-    }
-
-    /* 1. INFO & WHATSAPP SUPPORT BAR (JUU YA MWANZO) */
-    .info-support-box {
-      background: linear-gradient(145deg, #171722, #12121a);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 14px 15px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .info-text {
-      flex: 1;
-    }
-
-    .info-text h3 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .info-text p {
-      font-size: 12.2px;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    .info-text strong {
-      color: var(--gold);
-    }
-
-    .wa-support-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-decoration: none;
-      flex-shrink: 0;
-      gap: 4px;
-    }
-
-    .wa-avatar {
-      position: relative;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--whatsapp);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
-      border: 2px solid #fff;
-    }
-
-    .wa-avatar svg {
-      width: 24px;
-      height: 24px;
-      fill: #fff;
-    }
-
-    .wa-online-dot {
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      width: 11px;
-      height: 11px;
-      background: #00ff66;
-      border: 2px solid var(--bg);
-      border-radius: 50%;
-    }
-
-    .wa-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--whatsapp);
-    }
-
-    /* 2. FEATURED TOP BOX (LANDSCAPE 16:9 FULL WIDTH) */
-    .featured-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 16px;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.15s ease;
-    }
-
-    .featured-card:active {
-      transform: scale(0.99);
-    }
-
-    .featured-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #121218;
-      overflow: hidden;
-    }
-
-    .featured-thumb video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* ALAMA YA PREMIUM YA KIFALME KWA PEMBENI */
-    .premium-badge {
-      position: absolute;
-      top: 9px;
-      left: 9px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: linear-gradient(135deg, #221705, #120d06);
-      color: #ffd15c;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 209, 92, 0.55);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
-      z-index: 3;
-    }
-
-    .premium-badge svg {
-      width: 12px;
-      height: 12px;
-      fill: #ffd15c;
-      flex-shrink: 0;
-    }
-
-    .featured-thumb .premium-badge {
-      font-size: 11px;
-      padding: 4px 10px;
-    }
-
-    .featured-thumb .premium-badge svg {
-      width: 13px;
-      height: 13px;
-    }
-
-    .duration-tag {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(0, 0, 0, 0.78);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 5px;
-      z-index: 2;
-    }
-
-    .card-info {
-      padding: 11px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .card-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: #f4f4f8;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .featured-card .card-title {
-      font-size: 15px;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.2px;
-      color: var(--muted);
-    }
-
-    .views-text {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .price-text {
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .unlocked-text {
-      color: var(--whatsapp);
-      font-weight: 700;
-    }
-
-    /* 3. MISTARI MIWILI YA MAANDISHI (CHINI YA BOX KUBWA LA JUU) */
-    .section-banner {
-      background: linear-gradient(145deg, #171722, #12121a);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px 15px;
-      margin-bottom: 18px;
-    }
-
-    .banner-line-one {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #ff4d79;
-      margin-bottom: 3px;
-      letter-spacing: 0.2px;
-    }
-
-    .banner-line-two {
-      font-size: 13.2px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    /* 4. GRID OF VIDEOS (2 COLUMNS, NAFASI KUBWA KATI YA VYUMBA) */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      column-gap: 14px;
-      row-gap: 20px;
-    }
-
-    .video-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 15px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s ease;
-    }
-
-    .video-card:active {
-      transform: scale(0.98);
-    }
-
-    .thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #101017;
-      overflow: hidden;
-    }
-
-    .thumb-wrap video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* MODALS (PAYMENT & FULLSCREEN PLAYER) */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.86);
-      backdrop-filter: blur(6px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.active {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #171721;
-      border: 1px solid #2c2c3d;
-      border-radius: 18px;
-      width: 100%;
-      max-width: 400px;
-      padding: 20px;
-      position: relative;
-      animation: popIn 0.18s ease-out;
-    }
-
-    @keyframes popIn {
-      from { transform: scale(0.94); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: #252534;
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .modal-lock-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: rgba(255, 46, 99, 0.16);
-      border: 1px solid var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 12px;
-    }
-
-    .modal-lock-icon svg {
-      width: 24px;
-      height: 24px;
-      fill: var(--accent);
-    }
-
-    .modal-title {
-      text-align: center;
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .modal-sub {
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-      line-height: 1.4;
-    }
-
-    .modal-sub span {
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .input-group {
-      margin-bottom: 12px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    .input-group input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid #303044;
-      background: #0f0f16;
-      color: #fff;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .input-group input:focus {
-      border-color: var(--accent);
-    }
-
-    .pay-btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 11px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .pay-btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .pay-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .status-msg {
-      margin-top: 12px;
-      font-size: 12.5px;
-      text-align: center;
-      line-height: 1.4;
-      min-height: 18px;
-    }
-
-    .status-msg.error { color: #ff6b81; }
-    .status-msg.info { color: var(--gold); }
-    .status-msg.success { color: var(--whatsapp); }
-
-    /* PLAYER MODAL */
-    .player-box {
-      background: #000;
-      border: 1px solid #2b2b3a;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 560px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .player-header {
-      padding: 12px 14px;
-      background: #14141d;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .player-header h4 {
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .player-close {
-      background: #272736;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .player-box video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 75vh;
-      object-fit: contain;
-      display: block;
-      background: #000;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- TOP HEADER -->
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <span>BONGO TRENDING</span>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- 1. MAELEZO YA KUTAZAMA + PROFILE YA WHATSAPP (JUU YA MWANZO) -->
-    <section class="info-support-box">
-      <div class="info-text">
-        <h3>Jinsi Ya Kutazama Video</h3>
-        <p>Gusa video yoyote yenye <strong>PREMIUM</strong>, lipia <strong>TZS 1,000</strong> tu kwa namba yako ya simu na alama itaondoka papo hapo.</p>
-      </div>
-      <!-- BADILI NAMBA YA WHATSAPP HAPA CHINI (mfano: 255712345678) -->
-      <a class="wa-support-btn" id="whatsappLink" href="https://wa.me/255700000000?text=Habari%2C%20nahitaji%20msaada%20kuhusu%20video" target="_blank" rel="noopener">
-        <div class="wa-avatar">
-          <svg viewBox="0 0 32 32"><path d="M16.01 3.2c-7.06 0-12.8 5.73-12.8 12.79 0 2.25.59 4.45 1.71 6.39L3.1 28.8l6.59-1.73a12.76 12.76 0 0 0 6.32 1.68h.01c7.06 0 12.8-5.73 12.8-12.79 0-3.42-1.33-6.63-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2zm0 23.38h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-3.91 1.03 1.04-3.81-.25-.4a10.57 10.57 0 0 1-1.62-5.66c0-5.85 4.76-10.61 10.62-10.61 2.84 0 5.5 1.11 7.5 3.11a10.54 10.54 0 0 1 3.11 7.51c0 5.85-4.77 10.61-10.61 10.61zm5.82-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
-          <span class="wa-online-dot"></span>
-        </div>
-        <span class="wa-label">Msaada</span>
-      </a>
-    </section>
-
-    <!-- 2. BOX KUBWA LA JUU LENYE JINA LAKE -->
-    <section id="featuredContainer"></section>
-
-    <!-- 3. MISTARI MIWILI YA MAANDISHI -->
-    <section class="section-banner">
-      <div class="banner-line-one">zote mpya ziko hapa</div>
-      <div class="banner-line-two">Video kali za wakubwa tu.</div>
-    </section>
-
-    <!-- 4. VIDEO ZINAZOFUATA MBILI-MBILI KUSHUKA CHINI -->
-    <section class="video-grid" id="videoGrid"></section>
-  </main>
-
-  <!-- MODAL YA MALIPO (TSH 1,000 KWA KILA VIDEO) -->
-  <div class="modal-backdrop" id="payModal">
-    <div class="modal-box">
-      <button class="close-btn" id="closePayModal">&times;</button>
-      <div class="modal-lock-icon">
-        <svg viewBox="0 0 24 24"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7z"/></svg>
-      </div>
-      <h2 class="modal-title" id="payVideoTitle">Fungua Video Hii</h2>
-      <p class="modal-sub">Lipia <span>TZS 1,000</span> pekee kuondoa alama ya PREMIUM na kutazama video hii kamili.</p>
-
-      <div class="input-group">
-        <label for="phoneInput">Namba ya Simu ya Malipo (M-Pesa / Tigo Pesa / Airtel Money)</label>
-        <input type="tel" id="phoneInput" placeholder="Mfano: 0712345678" maxlength="13" />
-      </div>
-
-      <button class="pay-btn" id="submitPayBtn">Lipia TZS 1,000 Sasa</button>
-      <div class="status-msg" id="payStatus"></div>
-    </div>
-  </div>
-
-  <!-- MODAL YA KUCHEZA VIDEO ILIYOFUNGULIWA -->
-  <div class="modal-backdrop" id="playerModal">
-    <div class="player-box">
-      <div class="player-header">
-        <h4 id="playerTitle">Video</h4>
-        <button class="player-close" id="closePlayerModal">Funga ✕</button>
-      </div>
-      <video id="activePlayer" controls playsinline></video>
-    </div>
-  </div>
-
-  <script>
-    // =========================================================
-    // 1. MIPANGILIO YA SNIPPE & WHATSAPP (WEKA TAARIFA ZAKO HAPA)
-    // =========================================================
-    const CONFIG = {
-      SNIPPE_API_KEY: "WEKA_SNIPPE_API_KEY_YAKO_HAPA",
-      SNIPPE_CREATE_URL: "https://api.snippe.sh/v1/payments",
-      SNIPPE_STATUS_URL: "https://api.snippe.sh/v1/payments/",
-      AMOUNT_TZS: 1000,
-      WHATSAPP_NUMBER: "255700000000" // Badili iwe namba yako ya WhatsApp bila +
-    };
-
-    // =========================================================
-    // 2. BOX KUBWA LA JUU LENYE JINA LAKE
-    // =========================================================
-    const FEATURED_VIDEO = {
-      id: "top_featured",
-      title: "Video Maalum Ya Wiki — Full Exclusive",
-      file: "top_video.mp4",
-      duration: "01:15",
-      views: "24.5K views"
-    };
-
-    // =========================================================
-    // 3. VIDEO 20 ZINAZOJIPANGA MBILI-MBILI CHINI
-    // =========================================================
-    const GRID_VIDEOS = [
-      { id: "v_a", title: "Shoo ya mwalimu na mwanafunzi", file: "v1.mp4", duration: "00:42", views: "2.4K views" },
-      { id: "v_b", title: "Kioo cha chumbani usiku", file: "v2.mp4", duration: "00:40", views: "7.8K views" },
-      { id: "v_c", title: "Mgeni wa jioni sebuleni", file: "v3.mp4", duration: "00:45", views: "1.3K views" },
-      { id: "v_d", title: "Safari ya ghafla hotelini", file: "v4.mp4", duration: "00:39", views: "20.6K views" },
-      { id: "v_e", title: "Siri ya ofisini baada ya kazi", file: "v5.mp4", duration: "00:41", views: "4.3K views" },
-      { id: "v_f", title: "Mazoezi ya asubuhi gym", file: "v6.mp4", duration: "00:40", views: "1.9K views" },
-      { id: "v_g", title: "Mke wa jirani alivyokuja", file: "v7.mp4", duration: "00:44", views: "7.2K views" },
-      { id: "v_h", title: "Sherehe ya birthday ilivyozidi", file: "v8.mp4", duration: "00:40", views: "4.8K views" },
-      { id: "v_i", title: "Mwanafunzi wa chuo hostel", file: "v9.mp4", duration: "00:43", views: "2.6K views" },
-      { id: "v_j", title: "Usiku wa mvua Dar es Salaam", file: "v10.mp4", duration: "00:40", views: "21.4K views" },
-      { id: "v_k", title: "Dada wa kazi alipobaki peke yake", file: "v11.mp4", duration: "00:41", views: "1.5K views" },
-      { id: "v_l", title: "Mkutano wa siri beach", file: "v12.mp4", duration: "00:40", views: "7.5K views" },
-      { id: "v_m", title: "Bosi na katibu wake", file: "v13.mp4", duration: "00:42", views: "4.1K views" },
-      { id: "v_n", title: "Kipindi cha usiku live", file: "v14.mp4", duration: "00:40", views: "2.2K views" },
-      { id: "v_o", title: "Mrembo wa Sinza alivyotokea", file: "v15.mp4", duration: "00:39", views: "20.2K views" },
-      { id: "v_p", title: "Dereva na abiria wa VIP", file: "v16.mp4", duration: "00:41", views: "1.7K views" },
-      { id: "v_q", title: "Chumba namba 12 lodge", file: "v17.mp4", duration: "00:40", views: "7.9K views" },
-      { id: "v_r", title: "Mchezo wa kujificha ndani", file: "v18.mp4", duration: "00:44", views: "4.6K views" },
-      { id: "v_s", title: "Zawadi ya valentine chumbani", file: "v19.mp4", duration: "00:40", views: "2.9K views" },
-      { id: "v_t", title: "Fainali ya usiku wa leo", file: "v20.mp4", duration: "00:42", views: "22.8K views" }
-    ];
-
-    // =========================================================
-    // 4. MFUMO WA KUFUNGUA VIDEO NA KUHIFADHI MALIPO
-    // =========================================================
-    const STORAGE_KEY = "bongo_unlocked_videos_v1";
-    let unlockedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-    let selectedVideo = null;
-    let pollTimer = null;
-
-    document.getElementById("whatsappLink").href =
-      `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent("Habari, nahitaji msaada kuhusu kutazama video")}`;
-
-    function saveUnlocked(videoId) {
-      unlockedSet.add(videoId);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...unlockedSet]));
-      renderAll();
-    }
-
-    function crownIconSVG() {
-      return `<svg viewBox="0 0 24 24"><path d="M3 18h18v2H3v-2zm1-11l4.5 4L12 5l3.5 6L20 7l-1 9H5L4 7z"/></svg>`;
-    }
-
-    function renderAll() {
-      const isFeatUnlocked = unlockedSet.has(FEATURED_VIDEO.id);
-      const featuredEl = document.getElementById("featuredContainer");
-      featuredEl.innerHTML = `
-        <div class="featured-card" onclick="handleVideoClick('${FEATURED_VIDEO.id}')">
-          <div class="featured-thumb">
-            ${!isFeatUnlocked ? `<span class="premium-badge">${crownIconSVG()}<span>PREMIUM</span></span>` : ``}
-            <video src="${FEATURED_VIDEO.file}" muted playsinline preload="metadata"></video>
-            <span class="duration-tag">${FEATURED_VIDEO.duration}</span>
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+<!-- ... existing code ... -->
+<body class="bg-[#0b0f19] text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
+<!-- ... existing code ... -->
+            <span class="text-lg sm:text-xl font-black tracking-tight text-white">Fasta<span class="text-emerald-400">Bet</span></span>
+            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-400 border border-amber-500/30 whitespace-nowrap">
+              TOLEO LA MAJARIBIO (DEMO)
+            </span>
           </div>
-          <div class="card-info">
-            <div class="card-title">${FEATURED_VIDEO.title}</div>
-            <div class="card-meta">
-              <span class="views-text">${FEATURED_VIDEO.views}</span>
-              ${
-                isFeatUnlocked
-                  ? `<span class="unlocked-text">Imefunguliwa</span>`
-                  : `<span class="price-text">TZS 1,000</span>`
-              }
-            </div>
-          </div>
+          <p class="text-[10px] text-slate-400 hidden sm:block leading-tight">Mchezo wa burudani wa salio la majaribio</p>
         </div>
-      `;
+      </div>
 
-      const gridEl = document.getElementById("videoGrid");
-      gridEl.innerHTML = GRID_VIDEOS.map((v) => {
-        const unlocked = unlockedSet.has(v.id);
-        return `
-          <article class="video-card" onclick="handleVideoClick('${v.id}')">
-            <div class="thumb-wrap">
-              ${!unlocked ? `<span class="premium-badge">${crownIconSVG()}<span>PREMIUM</span></span>` : ``}
-              <video src="${v.file}" muted playsinline preload="metadata"></video>
-              <span class="duration-tag">${v.duration}</span>
-            </div>
-            <div class="card-info">
-              <div class="card-title">${v.title}</div>
-              <div class="card-meta">
-                <span class="views-text">${v.views}</span>
-                ${
-                  unlocked
-                    ? `<span class="unlocked-text">Wazi</span>`
-                    : `<span class="price-text">TZS 1,000</span>`
-                }
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
+      <!-- Balance & Audio Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Balance Pill -->
+        <div class="bg-slate-950/80 border border-slate-700/80 rounded-xl px-2.5 py-1.5 flex items-center gap-2">
+          <div class="text-right leading-none">
+            <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Salio la Majaribio</div>
+            <div id="balanceDisplay" class="text-sm sm:text-base font-extrabold text-emerald-400 tabular-nums">10,000 TZS</div>
+          </div>
+          <button id="resetBalanceBtn" title="Ongeza Salio (+10,000 TZS)" class="px-2 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-amber-400 text-[10px] font-extrabold flex items-center justify-center gap-1 border border-slate-700 transition whitespace-nowrap">
+            <!-- Refresh SVG -->
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+            <span class="hidden sm:inline">+10,000</span>
+          </button>
+        </div>
+<!-- ... existing code ... -->
+        <!-- Giant Multiplier -->
+        <div id="multiplierText" class="text-5xl sm:text-7xl font-black tracking-tight tabular-nums text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+          5.0s
+        </div>
+<!-- ... existing code ... -->
+          <!-- Input Row -->
+          <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl p-1 focus-within:border-emerald-500 transition">
+            <button type="button" id="minusBtn" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-black text-white flex items-center justify-center shrink-0">−</button>
+            <input type="number" id="stakeInput" value="500" min="500" step="100"
+              class="w-full bg-transparent text-center text-lg sm:text-xl font-black text-white outline-none tabular-nums px-2" />
+            <button type="button" id="plusBtn" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-black text-white flex items-center justify-center shrink-0">+</button>
+          </div>
 
-    function findVideoById(id) {
-      if (FEATURED_VIDEO.id === id) return FEATURED_VIDEO;
-      return GRID_VIDEOS.find((item) => item.id === id);
-    }
+          <!-- Inline Validation Warning -->
+          <div id="stakeWarning" class="hidden text-[11px] font-bold text-rose-400 flex items-center gap-1 px-1">
+            <span>⚠</span>
+            <span id="stakeWarningText">Dau la chini ni 500 TZS</span>
+          </div>
 
-    function handleVideoClick(id) {
-      const video = findVideoById(id);
-      if (!video) return;
+          <!-- Quick Select Chips -->
+          <div class="grid grid-cols-6 gap-1.5">
+            <button type="button" data-set="500" class="quick-stake py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-200 border border-slate-700/80 transition">500</button>
+            <button type="button" data-set="1000" class="quick-stake py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-200 border border-slate-700/80 transition">1,000</button>
+            <button type="button" data-set="2000" class="quick-stake py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-200 border border-slate-700/80 transition">2,000</button>
+            <button type="button" data-set="5000" class="quick-stake py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-200 border border-slate-700/80 transition">5,000</button>
+            <button type="button" id="doubleBtn" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-amber-300 border border-slate-700/80 transition">2x</button>
+            <button type="button" id="maxBtn" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-emerald-300 border border-slate-700/80 transition">MAX</button>
+          </div>
+<!-- ... existing code ... -->
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="text-[10px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+              <th class="py-2 pr-2 font-bold">Muda</th>
+              <th class="py-2 px-2 font-bold">Dau (TZS)</th>
+              <th class="py-2 px-2 font-bold text-center">Multiplier</th>
+              <th class="py-2 pl-2 font-bold text-right">Matokeo / Faida</th>
+            </tr>
+          </thead>
+          <tbody id="myBetsBody" class="divide-y divide-slate-800/70">
+            <tr id="emptyBetsRow">
+              <td colspan="4" class="py-6 text-center text-slate-500 text-xs">
+                Bado hujaweka dau. Bonyeza <strong class="text-emerald-400">WEKA DAU</strong> kuanza (chini: 500 TZS)!
+              </td>
+            </tr>
+          </tbody>
+        </table>
+<!-- ... existing code ... -->
+      // ---------- CONFIGURATION & STATE ----------
+      const INITIAL_BALANCE = 10000;
+      const MIN_BET = 500;
+      const COUNTDOWN_DURATION = 5.0; // seconds before launch
+      const CRASH_PAUSE_DURATION = 2.4; // seconds to display crash burst before next countdown
 
-      if (unlockedSet.has(video.id)) {
-        openPlayer(video);
-      } else {
-        openPaymentModal(video);
+      const state = {
+        phase: 'COUNTDOWN', // 'COUNTDOWN' | 'FLYING' | 'CRASHED'
+        balance: INITIAL_BALANCE,
+        multiplier: 1.00,
+        crashPoint: 2.00,
+        countdownRemaining: COUNTDOWN_DURATION,
+        flightElapsed: 0,
+        crashElapsed: 0,
+        lastTimestamp: 0,
+
+        // Betting state
+        betPlacedForCurrentRound: false,
+        betQueuedForNextRound: false,
+        queuedStake: 0,
+        betActiveInFlight: false,
+        betStake: 0,
+        cashedOut: false,
+        cashOutMultiplier: 0,
+        cashedOutAmount: 0,
+<!-- ... existing code ... -->
+      const stakeInput = document.getElementById('stakeInput');
+      const stakeWarning = document.getElementById('stakeWarning');
+      const stakeWarningText = document.getElementById('stakeWarningText');
+      const minusBtn = document.getElementById('minusBtn');
+<!-- ... existing code ... -->
+      function formatTZS(num) {
+        return Math.round(num).toLocaleString('en-US') + ' TZS';
       }
-    }
 
-    // =========================================================
-    // 5. PLAYER MODAL
-    // =========================================================
-    const playerModal = document.getElementById("playerModal");
-    const activePlayer = document.getElementById("activePlayer");
-
-    function openPlayer(video) {
-      document.getElementById("playerTitle").textContent = video.title;
-      activePlayer.src = video.file;
-      playerModal.classList.add("active");
-      activePlayer.play().catch(() => {});
-    }
-
-    document.getElementById("closePlayerModal").onclick = () => {
-      activePlayer.pause();
-      activePlayer.src = "";
-      playerModal.classList.remove("active");
-    };
-
-    // =========================================================
-    // 6. PAYMENT MODAL & SNIPPE USSD PUSH
-    // =========================================================
-    const payModal = document.getElementById("payModal");
-    const payStatus = document.getElementById("payStatus");
-    const submitPayBtn = document.getElementById("submitPayBtn");
-
-    function openPaymentModal(video) {
-      selectedVideo = video;
-      document.getElementById("payVideoTitle").textContent = video.title;
-      payStatus.textContent = "";
-      payStatus.className = "status-msg";
-      submitPayBtn.disabled = false;
-      submitPayBtn.textContent = "Lipia TZS 1,000 Sasa";
-      payModal.classList.add("active");
-    }
-
-    document.getElementById("closePayModal").onclick = () => {
-      if (pollTimer) clearInterval(pollTimer);
-      payModal.classList.remove("active");
-    };
-
-    function formatPhoneTZ(raw) {
-      let digits = raw.replace(/\D/g, "");
-      if (digits.startsWith("0")) digits = "255" + digits.slice(1);
-      if (!digits.startsWith("255") && digits.length === 9) digits = "255" + digits;
-      return digits;
-    }
-
-    submitPayBtn.onclick = async () => {
-      if (!selectedVideo) return;
-      const phone = formatPhoneTZ(document.getElementById("phoneInput").value);
-      if (phone.length < 12) {
-        payStatus.textContent = "Tafadhali weka namba sahihi ya simu (mfano 0712345678).";
-        payStatus.className = "status-msg error";
-        return;
+      function getCurrentTimeStr() {
+        const d = new Date();
+        return d.toLocaleTimeString('en-GB', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
       }
-
-      submitPayBtn.disabled = true;
-      submitPayBtn.textContent = "Inatuma ombi la malipo...";
-      payStatus.textContent = "Subiri menu ya PIN kwenye simu yako...";
-      payStatus.className = "status-msg info";
-
-      try {
-        const res = await fetch(CONFIG.SNIPPE_CREATE_URL, {
-          method: "POST",
-          headers: {
-            "Authorization": `Bearer ${CONFIG.SNIPPE_API_KEY}`,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            payment_type: "mobile",
-            details: {
-              amount: CONFIG.AMOUNT_TZS,
-              currency: "TZS"
-            },
-            phone_number: phone,
-            customer: {
-              firstname: "Mtazamaji",
-              lastname: "VIP",
-              email: "viewer@bongotrending.online"
-            },
-            metadata: {
-              video_id: selectedVideo.id,
-              video_title: selectedVideo.title
-            }
-          })
-        });
-
-        const data = await res.json();
-        const ref = data?.data?.reference || data?.reference;
-
-        if (!res.ok || !ref) {
-          throw new Error(data?.message || "Imeshindwa kuanzisha malipo. Jaribu tena.");
-        }
-
-        payStatus.textContent = "Weka PIN yako kwenye simu kuthibitisha malipo ya TZS 1,000...";
-        submitPayBtn.textContent = "Inasubiri uthibitisho...";
-        startPollingStatus(ref, selectedVideo);
-
-      } catch (err) {
-        payStatus.textContent = err.message;
-        payStatus.className = "status-msg error";
-        submitPayBtn.disabled = false;
-        submitPayBtn.textContent = "Jaribu Tena Kulipia";
-      }
-    };
-
-    function startPollingStatus(reference, videoObj) {
-      if (pollTimer) clearInterval(pollTimer);
-      let attempts = 0;
-
-      pollTimer = setInterval(async () => {
-        attempts++;
-        if (attempts > 30) {
-          clearInterval(pollTimer);
-          payStatus.textContent = "Muda wa kuthibitisha umeisha. Kama umelipa, bonyeza tena au wasiliana nasi WhatsApp.";
-          payStatus.className = "status-msg error";
-          submitPayBtn.disabled = false;
-          submitPayBtn.textContent = "Lipia TZS 1,000 Sasa";
+<!-- ... existing code ... -->
+      function renderMyBets() {
+        if (state.myBets.length === 0) {
+          myBetsBody.innerHTML = `
+            <tr>
+              <td colspan="4" class="py-6 text-center text-slate-500 text-xs">
+                Bado hujaweka dau. Bonyeza <strong class="text-emerald-400">WEKA DAU</strong> kuanza (chini: 500 TZS)!
+              </td>
+            </tr>`;
           return;
         }
+        myBetsBody.innerHTML = state.myBets.slice(0, 10).map((bet) => {
+          const isWin = bet.won;
+          const resultColor = isWin ? 'text-emerald-400' : 'text-rose-400';
+          const resultText = isWin ? `+${formatTZS(bet.profit)}` : `-${formatTZS(bet.stake)}`;
+          const multBadge = isWin
+            ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">${bet.mult.toFixed(2)}x</span>`
+            : `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 border border-rose-500/30 font-bold">${bet.mult.toFixed(2)}x</span>`;
+          return `
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="py-2 pr-2 text-slate-400 text-[11px] font-medium tabular-nums">${bet.time}</td>
+              <td class="py-2 px-2 font-bold text-slate-200 tabular-nums">${formatTZS(bet.stake)}</td>
+              <td class="py-2 px-2 text-center tabular-nums">${multBadge}</td>
+              <td class="py-2 pl-2 text-right font-extrabold tabular-nums ${resultColor}">${resultText}</td>
+            </tr>`;
+        }).join('');
+      }
 
-        try {
-          const check = await fetch(`${CONFIG.SNIPPE_STATUS_URL}${reference}`, {
-            headers: {
-              "Authorization": `Bearer ${CONFIG.SNIPPE_API_KEY}`
-            }
-          });
-          const statusData = await check.json();
-          const state = (statusData?.data?.status || statusData?.status || "").toLowerCase();
+      function getRawStake() {
+        return parseInt(stakeInput.value, 10);
+      }
 
-          if (state === "completed" || state === "paid" || state === "success") {
-            clearInterval(pollTimer);
-            payStatus.textContent = "Malipo yamefanikiwa! Inafungua video...";
-            payStatus.className = "status-msg success";
-            saveUnlocked(videoObj.id);
-            setTimeout(() => {
-              payModal.classList.remove("active");
-              openPlayer(videoObj);
-            }, 700);
-          } else if (state === "failed" || state === "cancelled") {
-            clearInterval(pollTimer);
-            payStatus.textContent = "Malipo hayakukamilika. Tafadhali jaribu tena.";
-            payStatus.className = "status-msg error";
-            submitPayBtn.disabled = false;
-            submitPayBtn.textContent = "Jaribu Tena Kulipia";
+      function getParsedStake() {
+        const val = getRawStake();
+        if (isNaN(val) || val < MIN_BET) return MIN_BET;
+        return val;
+      }
+
+      function validateStakeInput(showError = true) {
+        const raw = getRawStake();
+        if (isNaN(raw) || raw < MIN_BET) {
+          if (showError) {
+            stakeWarningText.textContent = 'Dau la chini ni 500 TZS';
+            stakeWarning.classList.remove('hidden');
           }
-        } catch (e) {
-          // Endelea kusubiri kimya kimya
+          return false;
         }
-      }, 3000);
-    }
+        stakeWarning.classList.add('hidden');
+        return true;
+      }
 
-    renderAll();
-  </script>
-</body>
-</html>
+      function updateActionButton() {
+        mainActionBtn.classList.remove('btn-bet', 'btn-cancel', 'btn-cashout', 'opacity-60', 'cursor-not-allowed');
+        mainActionBtn.disabled = false;
+
+        if (state.phase === 'COUNTDOWN') {
+          if (state.betPlacedForCurrentRound) {
+            mainActionBtn.classList.add('btn-cancel');
+            actionLabel.textContent = 'GHAIRI DAU';
+            actionSubLabel.textContent = `Imepokelewa: ${formatTZS(state.betStake)}`;
+          } else {
+            mainActionBtn.classList.add('btn-bet');
+            actionLabel.textContent = 'WEKA DAU';
+            actionSubLabel.textContent = formatTZS(getParsedStake());
+          }
+        } else if (state.phase === 'FLYING') {
+          if (state.betActiveInFlight && !state.cashedOut) {
+            const liveWin = Math.round(state.betStake * state.multiplier);
+            mainActionBtn.classList.add('btn-cashout');
+            actionLabel.textContent = 'TOA SASA (CASH OUT)';
+            actionSubLabel.textContent = `TOA: ${formatTZS(liveWin)}`;
+          } else if (state.betQueuedForNextRound) {
+            mainActionBtn.classList.add('btn-cancel');
+            actionLabel.textContent = 'GHAIRI (IJAYO)';
+            actionSubLabel.textContent = `Imewekwa foleni: ${formatTZS(state.queuedStake)}`;
+          } else {
+            mainActionBtn.classList.add('btn-bet');
+            actionLabel.textContent = 'WEKA DAU (IJAYO)';
+            actionSubLabel.textContent = formatTZS(getParsedStake());
+          }
+        } else {
+          // CRASHED
+          if (state.betQueuedForNextRound) {
+            mainActionBtn.classList.add('btn-cancel');
+            actionLabel.textContent = 'GHAIRI (IJAYO)';
+            actionSubLabel.textContent = `Imewekwa foleni: ${formatTZS(state.queuedStake)}`;
+          } else {
+            mainActionBtn.classList.add('btn-bet');
+            actionLabel.textContent = 'WEKA DAU (IJAYO)';
+            actionSubLabel.textContent = formatTZS(getParsedStake());
+          }
+        }
+      }
+<!-- ... existing code ... -->
+      function startCountdown() {
+        state.phase = 'COUNTDOWN';
+        state.countdownRemaining = COUNTDOWN_DURATION;
+        state.multiplier = 1.00;
+        state.flightElapsed = 0;
+        state.crashElapsed = 0;
+        state.trail = [];
+        state.particles = [];
+        state.cashedOut = false;
+        state.cashOutMultiplier = 0;
+        state.cashedOutAmount = 0;
+        state.lastTickStep = 1.0;
+
+        // Auto-promote queued bet into current round
+        if (state.betQueuedForNextRound) {
+          state.betPlacedForCurrentRound = true;
+          state.betStake = state.queuedStake;
+          state.betQueuedForNextRound = false;
+          state.queuedStake = 0;
+        }
+
+        statusBadge.textContent = 'INAKUSANYA DAU...';
+        statusBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2 bg-slate-900/85 border border-amber-500/40 text-amber-400 backdrop-blur-sm';
+        multiplierText.className = 'text-5xl sm:text-7xl font-black tracking-tight tabular-nums text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]';
+        countdownWrap.classList.remove('hidden');
+        winBanner.classList.add('hidden');
+        updateActionButton();
+      }
+<!-- ... existing code ... -->
+        // If player had an active bet and did NOT cash out -> record loss
+        if (state.betActiveInFlight && !state.cashedOut) {
+          state.myBets.unshift({
+            time: getCurrentTimeStr(),
+            stake: state.betStake,
+            mult: state.crashPoint,
+            won: false,
+            profit: -state.betStake
+          });
+          renderMyBets();
+          showToast(`Imeanguka kwa ${state.crashPoint.toFixed(2)}x! Umepoteza ${formatTZS(state.betStake)}`, 'error');
+        }
+        state.betActiveInFlight = false;
+
+        statusBadge.textContent = 'IMEANGUKA! (BUSTED)';
+<!-- ... existing code ... -->
+        state.myBets.unshift({
+          time: getCurrentTimeStr(),
+          stake: state.betStake,
+          mult: state.cashOutMultiplier,
+          won: true,
+          profit
+        });
+        renderMyBets();
+<!-- ... existing code ... -->
+      // ---------- EVENT LISTENERS ----------
+      mainActionBtn.addEventListener('click', () => {
+        ensureAudio();
+        if (state.phase === 'COUNTDOWN') {
+          if (state.betPlacedForCurrentRound) {
+            // Cancel current bet
+            state.balance += state.betStake;
+            state.betPlacedForCurrentRound = false;
+            state.betStake = 0;
+            updateBalanceUI();
+            updateActionButton();
+            showToast('Dau limeghairiwa.', 'info');
+          } else {
+            if (!validateStakeInput(true)) {
+              showToast('Dau la chini ni 500 TZS.', 'warn');
+              return;
+            }
+            const stake = getParsedStake();
+            if (stake > state.balance) {
+              showToast('Salio halitoshi! Bonyeza kitufe cha kuongeza salio.', 'error');
+              return;
+            }
+            state.betStake = stake;
+            state.balance -= stake;
+            state.betPlacedForCurrentRound = true;
+            updateBalanceUI();
+            updateActionButton();
+          }
+        } else if (state.phase === 'FLYING' && state.betActiveInFlight && !state.cashedOut) {
+          performCashOut(false);
+        } else {
+          // Queue or cancel bet for next round
+          if (state.betQueuedForNextRound) {
+            state.balance += state.queuedStake;
+            state.betQueuedForNextRound = false;
+            state.queuedStake = 0;
+            updateBalanceUI();
+            updateActionButton();
+            showToast('Dau la raundi ijayo limeghairiwa.', 'info');
+          } else {
+            if (!validateStakeInput(true)) {
+              showToast('Dau la chini ni 500 TZS.', 'warn');
+              return;
+            }
+            const stake = getParsedStake();
+            if (stake > state.balance) {
+              showToast('Salio halitoshi! Bonyeza kitufe cha kuongeza salio.', 'error');
+              return;
+            }
+            state.queuedStake = stake;
+            state.balance -= stake;
+            state.betQueuedForNextRound = true;
+            updateBalanceUI();
+            updateActionButton();
+            showToast(`Dau la ${formatTZS(stake)} limewekwa kwa raundi ijayo.`, 'info');
+          }
+        }
+      });
+
+      resetBalanceBtn.addEventListener('click', () => {
+        state.balance += INITIAL_BALANCE;
+        updateBalanceUI();
+        showToast('Umeongeza salio la majaribio: +10,000 TZS', 'success');
+      });
+
+      muteBtn.addEventListener('click', () => {
+        state.muted = !state.muted;
+        soundOnIcon.classList.toggle('hidden', state.muted);
+        soundOffIcon.classList.toggle('hidden', !state.muted);
+        if (!state.muted) ensureAudio();
+      });
+
+      stakeInput.addEventListener('input', () => {
+        validateStakeInput(true);
+        updateActionButton();
+      });
+
+      minusBtn.addEventListener('click', () => {
+        const next = Math.max(MIN_BET, getParsedStake() - 100);
+        stakeInput.value = next;
+        validateStakeInput(true);
+        updateActionButton();
+      });
+
+      plusBtn.addEventListener('click', () => {
+        stakeInput.value = Math.min(Math.max(MIN_BET, state.balance), getParsedStake() + 100);
+        validateStakeInput(true);
+        updateActionButton();
+      });
+
+      document.querySelectorAll('.quick-stake').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.getAttribute('data-set'), 10);
+          stakeInput.value = val;
+          validateStakeInput(true);
+          updateActionButton();
+        });
+      });
+
+      doubleBtn.addEventListener('click', () => {
+        stakeInput.value = Math.max(MIN_BET, getParsedStake() * 2);
+        validateStakeInput(true);
+        updateActionButton();
+      });
+
+      maxBtn.addEventListener('click', () => {
+        stakeInput.value = Math.max(MIN_BET, Math.floor(state.balance));
+        validateStakeInput(true);
+        updateActionButton();
+      });
+<!-- ... existing code ... -->
