@@ -1,385 +1,342 @@
-<!-- ... existing code ... -->
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #0b0f19;
-      color: #f8fafc;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-<!-- ... existing code ... -->
-<body class="bg-[#0b0f19] text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
-<!-- ... existing code ... -->
-            <span class="text-lg sm:text-xl font-black tracking-tight text-white">Fasta<span class="text-emerald-400">Bet</span></span>
-            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-400 border border-amber-500/30 whitespace-nowrap">
-              TOLEO LA MAJARIBIO (DEMO)
-            </span>
-          </div>
-          <p class="text-[10px] text-slate-400 hidden sm:block leading-tight">Mchezo wa burudani wa salio la majaribio</p>
-        </div>
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FastaBet LIVE — Demo</title>
+  <style>
+    :root{--bg:#070b12;--card:#101826;--line:#22314a;--txt:#eef4ff;--mut:#8fa2c2;--live:#e11d48;--ok:#16a34a;--warn:#f59e0b;}
+    *{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+    body{margin:0;background:radial-gradient(circle at top,#132238,var(--bg) 60%);color:var(--txt);min-height:100vh}
+    .wrap{max-width:980px;margin:auto;padding:14px}
+    .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:14px}
+    .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}
+    .live-badge{background:var(--live);color:#fff;font-size:11px;font-weight:900;padding:3px 7px;border-radius:4px;letter-spacing:.6px;display:inline-flex;align-items:center;gap:5px}
+    .live-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+    .pill{background:#0b121d;border:1px solid var(--line);padding:7px 11px;border-radius:10px;font-size:13px}
+    .ticker{margin-top:10px;background:#0b121d;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:#cbd5e1;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+    .grid{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;margin-top:12px}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+    canvas{width:100%;height:300px;display:block;border-radius:10px;background:linear-gradient(180deg,#091915,#07101d)}
+    .mult{position:relative;margin-top:-195px;height:195px;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 4px 24px rgba(0,0,0,.8)}
+    .mult .num{font-size:50px;font-weight:900;line-height:1}
+    .mult .sub{font-size:13px;color:#e2e8f0;margin-top:6px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    input,select,button{border-radius:10px;border:1px solid var(--line);padding:10px 12px;font-size:14px}
+    input,select{background:#09101a;color:var(--txt);flex:1;min-width:120px}
+    button{cursor:pointer;font-weight:700;background:#192840;color:var(--txt)}
+    .btn-go{background:var(--ok);border-color:var(--ok);color:#fff;width:100%}
+    .btn-out{background:var(--warn);border-color:var(--warn);color:#09101a;width:100%}
+    .chips button{padding:6px 10px;font-size:12px}
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+    th,td{padding:7px 6px;border-bottom:1px solid #1d2b42;text-align:left}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+    .modal.show{display:flex}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;max-width:440px;width:100%}
+    .err{color:#fda4af;font-size:12px;min-height:16px;margin-top:6px}
+    .foot{margin-top:12px;font-size:12px;color:var(--mut);text-align:center}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">FastaBet <span class="live-badge">LIVE</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <div class="pill">Mchezaji: <b id="uName">-</b></div>
+      <div class="pill">Salio: <b id="bal">0</b> TZS</div>
+      <button onclick="openMod('depMod')">Weka</button>
+      <button onclick="openMod('witMod')">Toa</button>
+      <button onclick="addDemo()">+10k Demo</button>
+    </div>
+  </div>
+
+  <div class="ticker" onclick="openTop100()">
+    <span id="tickerTxt">Inapakia washindi wa raundi...</span>
+    <b>Top 100 ›</b>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <canvas id="cv" width="720" height="320"></canvas>
+      <div class="mult">
+        <div class="num" id="mult">1.00x</div>
+        <div class="sub" id="status">Inasubiri raundi...</div>
       </div>
 
-      <!-- Balance & Audio Controls -->
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- Balance Pill -->
-        <div class="bg-slate-950/80 border border-slate-700/80 rounded-xl px-2.5 py-1.5 flex items-center gap-2">
-          <div class="text-right leading-none">
-            <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Salio la Majaribio</div>
-            <div id="balanceDisplay" class="text-sm sm:text-base font-extrabold text-emerald-400 tabular-nums">10,000 TZS</div>
-          </div>
-          <button id="resetBalanceBtn" title="Ongeza Salio (+10,000 TZS)" class="px-2 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-amber-400 text-[10px] font-extrabold flex items-center justify-center gap-1 border border-slate-700 transition whitespace-nowrap">
-            <!-- Refresh SVG -->
-            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-              <path d="M21 3v5h-5"/>
-            </svg>
-            <span class="hidden sm:inline">+10,000</span>
-          </button>
-        </div>
-<!-- ... existing code ... -->
-        <!-- Giant Multiplier -->
-        <div id="multiplierText" class="text-5xl sm:text-7xl font-black tracking-tight tabular-nums text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
-          5.0s
-        </div>
-<!-- ... existing code ... -->
-          <!-- Input Row -->
-          <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl p-1 focus-within:border-emerald-500 transition">
-            <button type="button" id="minusBtn" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-black text-white flex items-center justify-center shrink-0">−</button>
-            <input type="number" id="stakeInput" value="500" min="500" step="100"
-              class="w-full bg-transparent text-center text-lg sm:text-xl font-black text-white outline-none tabular-nums px-2" />
-            <button type="button" id="plusBtn" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-black text-white flex items-center justify-center shrink-0">+</button>
-          </div>
+      <div class="row">
+        <input id="betAmt" type="number" min="500" step="100" value="500" placeholder="Dau (min 500)" />
+        <input id="autoCash" type="number" min="1.1" step="0.1" placeholder="Auto Toa (mf. 2.5)" />
+      </div>
+      <div class="row chips">
+        <button onclick="setBet(500)">500</button>
+        <button onclick="setBet(1000)">1,000</button>
+        <button onclick="setBet(2000)">2,000</button>
+        <button onclick="setBet(5000)">5,000</button>
+        <button onclick="mulBet(2)">2x</button>
+        <button onclick="maxBet()">MAX</button>
+      </div>
+      <div class="row">
+        <button id="actBtn" class="btn-go" onclick="onAction()">WEKA DAU</button>
+      </div>
+      <div class="err" id="errMsg"></div>
+    </div>
 
-          <!-- Inline Validation Warning -->
-          <div id="stakeWarning" class="hidden text-[11px] font-bold text-rose-400 flex items-center gap-1 px-1">
-            <span>⚠</span>
-            <span id="stakeWarningText">Dau la chini ni 500 TZS</span>
-          </div>
+    <div class="panel">
+      <b>Historia Yangu</b>
+      <table>
+        <thead><tr><th>Dau</th><th>X</th><th>Matokeo</th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table>
+    </div>
+  </div>
 
-          <!-- Quick Select Chips -->
-          <div class="grid grid-cols-6 gap-1.5">
-            <button type="button" data-set="500" class="quick-stake py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-200 border border-slate-700/80 transition">500</button>
-            <button type="button" data-set="1000" class="quick-stake py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-200 border border-slate-700/80 transition">1,000</button>
-            <button type="button" data-set="2000" class="quick-stake py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-200 border border-slate-700/80 transition">2,000</button>
-            <button type="button" data-set="5000" class="quick-stake py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-200 border border-slate-700/80 transition">5,000</button>
-            <button type="button" id="doubleBtn" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-amber-300 border border-slate-700/80 transition">2x</button>
-            <button type="button" id="maxBtn" class="py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-emerald-300 border border-slate-700/80 transition">MAX</button>
-          </div>
-<!-- ... existing code ... -->
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="text-[10px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
-              <th class="py-2 pr-2 font-bold">Muda</th>
-              <th class="py-2 px-2 font-bold">Dau (TZS)</th>
-              <th class="py-2 px-2 font-bold text-center">Multiplier</th>
-              <th class="py-2 pl-2 font-bold text-right">Matokeo / Faida</th>
-            </tr>
-          </thead>
-          <tbody id="myBetsBody" class="divide-y divide-slate-800/70">
-            <tr id="emptyBetsRow">
-              <td colspan="4" class="py-6 text-center text-slate-500 text-xs">
-                Bado hujaweka dau. Bonyeza <strong class="text-emerald-400">WEKA DAU</strong> kuanza (chini: 500 TZS)!
-              </td>
-            </tr>
-          </tbody>
-        </table>
-<!-- ... existing code ... -->
-      // ---------- CONFIGURATION & STATE ----------
-      const INITIAL_BALANCE = 10000;
-      const MIN_BET = 500;
-      const COUNTDOWN_DURATION = 5.0; // seconds before launch
-      const CRASH_PAUSE_DURATION = 2.4; // seconds to display crash burst before next countdown
+  <div class="foot">DEMO / MAJARIBIO — Mfumo wa kuonyesha muonekano wa FastaBet LIVE (hakuna malipo halisi ya moja kwa moja).</div>
+</div>
 
-      const state = {
-        phase: 'COUNTDOWN', // 'COUNTDOWN' | 'FLYING' | 'CRASHED'
-        balance: INITIAL_BALANCE,
-        multiplier: 1.00,
-        crashPoint: 2.00,
-        countdownRemaining: COUNTDOWN_DURATION,
-        flightElapsed: 0,
-        crashElapsed: 0,
-        lastTimestamp: 0,
+<!-- Username Modal -->
+<div class="modal show" id="uMod">
+  <div class="box">
+    <h3>Karibu FastaBet <span class="live-badge">LIVE</span></h3>
+    <p style="font-size:13px;color:var(--mut)">Weka username yako ili kuanza kucheza.</p>
+    <input id="uInput" placeholder="Mf. simba_dsm" />
+    <div class="row"><button class="btn-go" onclick="saveUser()">INGIA / ANZA KUCHEZA</button></div>
+  </div>
+</div>
 
-        // Betting state
-        betPlacedForCurrentRound: false,
-        betQueuedForNextRound: false,
-        queuedStake: 0,
-        betActiveInFlight: false,
-        betStake: 0,
-        cashedOut: false,
-        cashOutMultiplier: 0,
-        cashedOutAmount: 0,
-<!-- ... existing code ... -->
-      const stakeInput = document.getElementById('stakeInput');
-      const stakeWarning = document.getElementById('stakeWarning');
-      const stakeWarningText = document.getElementById('stakeWarningText');
-      const minusBtn = document.getElementById('minusBtn');
-<!-- ... existing code ... -->
-      function formatTZS(num) {
-        return Math.round(num).toLocaleString('en-US') + ' TZS';
+<!-- Deposit Modal -->
+<div class="modal" id="depMod">
+  <div class="box">
+    <h3>Weka Pesa (Ombi la Demo)</h3>
+    <input id="depAmt" type="number" min="500" placeholder="Kiasi (TZS)" />
+    <div class="row"><input id="depRef" placeholder="Kumbukumbu / Ref" /></div>
+    <div class="row">
+      <button class="btn-go" onclick="submitDep()">Tuma Ombi</button>
+      <button onclick="closeMod('depMod')">Funga</button>
+    </div>
+  </div>
+</div>
+
+<!-- Withdraw Modal -->
+<div class="modal" id="witMod">
+  <div class="box">
+    <h3>Toa Pesa (Min 2,000 TZS)</h3>
+    <input id="witName" placeholder="Jina lililosajiliwa" />
+    <div class="row">
+      <select id="witNet"><option>M-Pesa</option><option>Mixx by Yas</option><option>Airtel Money</option></select>
+      <input id="witPhone" placeholder="07XXXXXXXX" />
+    </div>
+    <div class="row"><input id="witAmt" type="number" min="2000" placeholder="Kiasi (min 2,000)" /></div>
+    <div class="err" id="witErr"></div>
+    <div class="row">
+      <button class="btn-go" onclick="submitWit()">Omba Kutoa</button>
+      <button onclick="closeMod('witMod')">Funga</button>
+    </div>
+  </div>
+</div>
+
+<!-- Top 100 Modal -->
+<div class="modal" id="topMod">
+  <div class="box" style="max-width:540px;max-height:80vh;overflow:auto">
+    <h3>Top 100 Washindi (Makadirio / Demo)</h3>
+    <div id="topList" style="font-size:13px"></div>
+    <div class="row"><button onclick="closeMod('topMod')">Funga</button></div>
+  </div>
+</div>
+
+<!-- Secret Admin Modal (PIN: 2026) -->
+<div class="modal" id="admMod">
+  <div class="box" style="max-width:680px;max-height:85vh;overflow:auto">
+    <h3>Admin Panel (Siri)</h3>
+    <div id="admLock">
+      <input id="pinIn" type="password" placeholder="Weka PIN (2026)" />
+      <div class="row"><button class="btn-go" onclick="unlockAdm()">Fungua</button></div>
+    </div>
+    <div id="admBody" style="display:none">
+      <h4>Maombi ya Kuweka</h4>
+      <div id="admDeps"></div>
+      <h4>Maombi ya Kutoa</h4>
+      <div id="admWits"></div>
+    </div>
+    <div class="row"><button onclick="closeMod('admMod')">Funga</button></div>
+  </div>
+</div>
+
+<script>
+const PIN = "2026";
+let state = JSON.parse(localStorage.getItem("fastabet_v1") || "null") || {
+  user:"", bal:10000, hist:[], deps:[], wits:[]
+};
+const save = () => localStorage.setItem("fastabet_v1", JSON.stringify(state));
+
+const names = ["simba_tz","mjanja_dsm","mpira_king","kiboko_99","bongo_star","fundi_x","nyota_fc","tz_boss","haraka_tz","mwanza_pro"];
+const top100 = Array.from({length:100},(_,i)=>({
+  rank:i+1,
+  user: names[i%names.length] + "_" + (i+1),
+  amt: Math.max(210000, Math.round(8500000 / Math.pow(i+1, 0.58)))
+}));
+
+function renderTop(){
+  document.getElementById("topList").innerHTML = top100.map(r=>
+    `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #1d2b42">
+      <span>#${r.rank} <b>${r.user}</b></span><span>${r.amt.toLocaleString()} TZS</span>
+    </div>`
+  ).join("");
+}
+renderTop();
+
+function openMod(id){document.getElementById(id).classList.add("show");}
+function closeMod(id){document.getElementById(id).classList.remove("show");}
+function openTop100(){openMod("topMod");}
+
+function saveUser(){
+  const v = document.getElementById("uInput").value.trim();
+  if(!v) return;
+  state.user = v; save(); closeMod("uMod"); syncUI();
+}
+function addDemo(){state.bal += 10000; save(); syncUI();}
+function setBet(v){document.getElementById("betAmt").value = v;}
+function mulBet(m){const el=document.getElementById("betAmt"); el.value = Math.max(500, (Number(el.value)||500)*m);}
+function maxBet(){document.getElementById("betAmt").value = Math.max(500, Math.floor(state.bal));}
+
+function syncUI(){
+  document.getElementById("uName").textContent = state.user || "-";
+  document.getElementById("bal").textContent = state.bal.toLocaleString();
+  document.getElementById("hist").innerHTML = state.hist.slice(0,8).map(h=>
+    `<tr><td>${h.bet.toLocaleString()}</td><td>${h.x}x</td><td>${h.res}</td></tr>`
+  ).join("");
+}
+syncUI();
+if(state.user) closeMod("uMod");
+
+let phase="wait", timer=3, mult=1, crashAt=1, activeBet=0, cashed=false, raf;
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+
+function pickCrash(){
+  const r = Math.random();
+  if(r < 0.14) return 1.00; // instant bust kali
+  if(r < 0.42) return +(1.02 + Math.random()*0.6).toFixed(2);
+  if(r < 0.94) return +(1.7 + Math.random()*7).toFixed(2);
+  return +(12 + Math.random()*88).toFixed(2); // hadi 100x demo
+}
+
+function updateTicker(x){
+  const u = names[Math.floor(Math.random()*names.length)] + "_" + Math.floor(10+Math.random()*89);
+  let amt = x < 2 ? Math.round(5000+Math.random()*75000) : x < 8 ? Math.round(120000+Math.random()*800000) : Math.round(1500000+Math.random()*7000000);
+  document.getElementById("tickerTxt").textContent = `${u} • ${amt.toLocaleString()} TZS @ ${x.toFixed(2)}x`;
+}
+
+function onAction(){
+  const err = document.getElementById("errMsg"); err.textContent="";
+  if(phase === "run" && activeBet > 0 && !cashed){
+    cashOut(); return;
+  }
+  const bet = Number(document.getElementById("betAmt").value);
+  if(!bet || bet < 500){err.textContent="Dau la chini ni 500 TZS"; return;}
+  if(bet > state.bal){err.textContent="Salio halitoshi"; return;}
+  state.bal -= bet; activeBet = bet; cashed = false; save(); syncUI();
+  document.getElementById("actBtn").textContent = phase==="run" ? "TOA (CASH OUT)" : "Dau limewekwa";
+}
+
+function cashOut(){
+  if(cashed || activeBet<=0) return;
+  cashed = true;
+  const win = Math.round(activeBet * mult);
+  state.bal += win;
+  state.hist.unshift({bet:activeBet, x:mult.toFixed(2), res:"+"+win.toLocaleString()});
+  save(); syncUI();
+  document.getElementById("actBtn").textContent = "WEKA DAU";
+}
+
+function loop(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  // pitch lines
+  ctx.strokeStyle="rgba(255,255,255,.08)";
+  for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,i*64);ctx.lineTo(cv.width,i*64);ctx.stroke();}
+
+  if(phase==="wait"){
+    timer -= 0.03;
+    document.getElementById("mult").textContent = "1.00x";
+    document.getElementById("status").textContent = "Raundi mpya inaanza: " + Math.max(0,timer).toFixed(1)+"s";
+    if(timer <= 0){
+      phase="run"; mult=1; crashAt=pickCrash();
+      if(activeBet>0) document.getElementById("actBtn").textContent="TOA (CASH OUT)";
+    }
+  } else if(phase==="run"){
+    mult += 0.012 * mult;
+    const auto = Number(document.getElementById("autoCash").value);
+    if(auto >= 1.1 && activeBet>0 && !cashed && mult >= auto) cashOut();
+
+    if(mult >= crashAt){
+      phase="crash"; timer=2.5;
+      updateTicker(crashAt);
+      if(activeBet>0 && !cashed){
+        state.hist.unshift({bet:activeBet, x:crashAt.toFixed(2), res:"IMEANGUKA"});
+        save(); syncUI();
       }
+      activeBet=0; cashed=false;
+      document.getElementById("actBtn").textContent="WEKA DAU";
+    } else {
+      document.getElementById("mult").textContent = mult.toFixed(2)+"x";
+      document.getElementById("status").textContent = "Mpira unapaa LIVE...";
+    }
+  } else {
+    timer -= 0.03;
+    document.getElementById("mult").textContent = crashAt.toFixed(2)+"x";
+    document.getElementById("status").textContent = "IMEANGUKA! (BUSTED)";
+    if(timer<=0){phase="wait"; timer=3.5;}
+  }
 
-      function getCurrentTimeStr() {
-        const d = new Date();
-        return d.toLocaleTimeString('en-GB', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      }
-<!-- ... existing code ... -->
-      function renderMyBets() {
-        if (state.myBets.length === 0) {
-          myBetsBody.innerHTML = `
-            <tr>
-              <td colspan="4" class="py-6 text-center text-slate-500 text-xs">
-                Bado hujaweka dau. Bonyeza <strong class="text-emerald-400">WEKA DAU</strong> kuanza (chini: 500 TZS)!
-              </td>
-            </tr>`;
-          return;
-        }
-        myBetsBody.innerHTML = state.myBets.slice(0, 10).map((bet) => {
-          const isWin = bet.won;
-          const resultColor = isWin ? 'text-emerald-400' : 'text-rose-400';
-          const resultText = isWin ? `+${formatTZS(bet.profit)}` : `-${formatTZS(bet.stake)}`;
-          const multBadge = isWin
-            ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-extrabold">${bet.mult.toFixed(2)}x</span>`
-            : `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 border border-rose-500/30 font-bold">${bet.mult.toFixed(2)}x</span>`;
-          return `
-            <tr class="hover:bg-slate-800/40 transition">
-              <td class="py-2 pr-2 text-slate-400 text-[11px] font-medium tabular-nums">${bet.time}</td>
-              <td class="py-2 px-2 font-bold text-slate-200 tabular-nums">${formatTZS(bet.stake)}</td>
-              <td class="py-2 px-2 text-center tabular-nums">${multBadge}</td>
-              <td class="py-2 pl-2 text-right font-extrabold tabular-nums ${resultColor}">${resultText}</td>
-            </tr>`;
-        }).join('');
-      }
+  // ball
+  const p = Math.min(1, (mult-1)/12);
+  const bx = 70 + p*(cv.width-140);
+  const by = cv.height-55 - p*(cv.height-120);
+  ctx.beginPath(); ctx.arc(bx,by,18,0,Math.PI*2);
+  ctx.fillStyle = phase==="crash" ? "#e11d48" : "#facc15"; ctx.fill();
 
-      function getRawStake() {
-        return parseInt(stakeInput.value, 10);
-      }
+  raf = requestAnimationFrame(loop);
+}
+loop();
 
-      function getParsedStake() {
-        const val = getRawStake();
-        if (isNaN(val) || val < MIN_BET) return MIN_BET;
-        return val;
-      }
+function submitDep(){
+  const amt=Number(document.getElementById("depAmt").value), ref=document.getElementById("depRef").value.trim();
+  if(!amt||amt<500) return;
+  state.deps.unshift({id:Date.now(), user:state.user||"anon", amt, ref, st:"Pending"});
+  save(); closeMod("depMod"); alert("Ombi la kuweka limetumwa kwenye Admin.");
+}
+function submitWit(){
+  const name=document.getElementById("witName").value.trim(), phone=document.getElementById("witPhone").value.trim(),
+        net=document.getElementById("witNet").value, amt=Number(document.getElementById("witAmt").value), err=document.getElementById("witErr");
+  if(!name||!phone||amt<2000||amt>state.bal){err.textContent="Kagua jina, namba, salio, na min 2,000 TZS.";return;}
+  state.bal -= amt;
+  state.wits.unshift({id:Date.now(), user:state.user||"anon", name, net, phone, amt, st:"Pending"});
+  save(); syncUI(); closeMod("witMod"); alert("Ombi la kutoa limeingia Admin.");
+}
 
-      function validateStakeInput(showError = true) {
-        const raw = getRawStake();
-        if (isNaN(raw) || raw < MIN_BET) {
-          if (showError) {
-            stakeWarningText.textContent = 'Dau la chini ni 500 TZS';
-            stakeWarning.classList.remove('hidden');
-          }
-          return false;
-        }
-        stakeWarning.classList.add('hidden');
-        return true;
-      }
+window.addEventListener("keydown", e=>{
+  if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==="a") openMod("admMod");
+  if(e.code==="Space" && phase==="run" && activeBet>0 && !cashed){e.preventDefault(); cashOut();}
+});
+if(location.hash==="#admin") openMod("admMod");
 
-      function updateActionButton() {
-        mainActionBtn.classList.remove('btn-bet', 'btn-cancel', 'btn-cashout', 'opacity-60', 'cursor-not-allowed');
-        mainActionBtn.disabled = false;
-
-        if (state.phase === 'COUNTDOWN') {
-          if (state.betPlacedForCurrentRound) {
-            mainActionBtn.classList.add('btn-cancel');
-            actionLabel.textContent = 'GHAIRI DAU';
-            actionSubLabel.textContent = `Imepokelewa: ${formatTZS(state.betStake)}`;
-          } else {
-            mainActionBtn.classList.add('btn-bet');
-            actionLabel.textContent = 'WEKA DAU';
-            actionSubLabel.textContent = formatTZS(getParsedStake());
-          }
-        } else if (state.phase === 'FLYING') {
-          if (state.betActiveInFlight && !state.cashedOut) {
-            const liveWin = Math.round(state.betStake * state.multiplier);
-            mainActionBtn.classList.add('btn-cashout');
-            actionLabel.textContent = 'TOA SASA (CASH OUT)';
-            actionSubLabel.textContent = `TOA: ${formatTZS(liveWin)}`;
-          } else if (state.betQueuedForNextRound) {
-            mainActionBtn.classList.add('btn-cancel');
-            actionLabel.textContent = 'GHAIRI (IJAYO)';
-            actionSubLabel.textContent = `Imewekwa foleni: ${formatTZS(state.queuedStake)}`;
-          } else {
-            mainActionBtn.classList.add('btn-bet');
-            actionLabel.textContent = 'WEKA DAU (IJAYO)';
-            actionSubLabel.textContent = formatTZS(getParsedStake());
-          }
-        } else {
-          // CRASHED
-          if (state.betQueuedForNextRound) {
-            mainActionBtn.classList.add('btn-cancel');
-            actionLabel.textContent = 'GHAIRI (IJAYO)';
-            actionSubLabel.textContent = `Imewekwa foleni: ${formatTZS(state.queuedStake)}`;
-          } else {
-            mainActionBtn.classList.add('btn-bet');
-            actionLabel.textContent = 'WEKA DAU (IJAYO)';
-            actionSubLabel.textContent = formatTZS(getParsedStake());
-          }
-        }
-      }
-<!-- ... existing code ... -->
-      function startCountdown() {
-        state.phase = 'COUNTDOWN';
-        state.countdownRemaining = COUNTDOWN_DURATION;
-        state.multiplier = 1.00;
-        state.flightElapsed = 0;
-        state.crashElapsed = 0;
-        state.trail = [];
-        state.particles = [];
-        state.cashedOut = false;
-        state.cashOutMultiplier = 0;
-        state.cashedOutAmount = 0;
-        state.lastTickStep = 1.0;
-
-        // Auto-promote queued bet into current round
-        if (state.betQueuedForNextRound) {
-          state.betPlacedForCurrentRound = true;
-          state.betStake = state.queuedStake;
-          state.betQueuedForNextRound = false;
-          state.queuedStake = 0;
-        }
-
-        statusBadge.textContent = 'INAKUSANYA DAU...';
-        statusBadge.className = 'px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2 bg-slate-900/85 border border-amber-500/40 text-amber-400 backdrop-blur-sm';
-        multiplierText.className = 'text-5xl sm:text-7xl font-black tracking-tight tabular-nums text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]';
-        countdownWrap.classList.remove('hidden');
-        winBanner.classList.add('hidden');
-        updateActionButton();
-      }
-<!-- ... existing code ... -->
-        // If player had an active bet and did NOT cash out -> record loss
-        if (state.betActiveInFlight && !state.cashedOut) {
-          state.myBets.unshift({
-            time: getCurrentTimeStr(),
-            stake: state.betStake,
-            mult: state.crashPoint,
-            won: false,
-            profit: -state.betStake
-          });
-          renderMyBets();
-          showToast(`Imeanguka kwa ${state.crashPoint.toFixed(2)}x! Umepoteza ${formatTZS(state.betStake)}`, 'error');
-        }
-        state.betActiveInFlight = false;
-
-        statusBadge.textContent = 'IMEANGUKA! (BUSTED)';
-<!-- ... existing code ... -->
-        state.myBets.unshift({
-          time: getCurrentTimeStr(),
-          stake: state.betStake,
-          mult: state.cashOutMultiplier,
-          won: true,
-          profit
-        });
-        renderMyBets();
-<!-- ... existing code ... -->
-      // ---------- EVENT LISTENERS ----------
-      mainActionBtn.addEventListener('click', () => {
-        ensureAudio();
-        if (state.phase === 'COUNTDOWN') {
-          if (state.betPlacedForCurrentRound) {
-            // Cancel current bet
-            state.balance += state.betStake;
-            state.betPlacedForCurrentRound = false;
-            state.betStake = 0;
-            updateBalanceUI();
-            updateActionButton();
-            showToast('Dau limeghairiwa.', 'info');
-          } else {
-            if (!validateStakeInput(true)) {
-              showToast('Dau la chini ni 500 TZS.', 'warn');
-              return;
-            }
-            const stake = getParsedStake();
-            if (stake > state.balance) {
-              showToast('Salio halitoshi! Bonyeza kitufe cha kuongeza salio.', 'error');
-              return;
-            }
-            state.betStake = stake;
-            state.balance -= stake;
-            state.betPlacedForCurrentRound = true;
-            updateBalanceUI();
-            updateActionButton();
-          }
-        } else if (state.phase === 'FLYING' && state.betActiveInFlight && !state.cashedOut) {
-          performCashOut(false);
-        } else {
-          // Queue or cancel bet for next round
-          if (state.betQueuedForNextRound) {
-            state.balance += state.queuedStake;
-            state.betQueuedForNextRound = false;
-            state.queuedStake = 0;
-            updateBalanceUI();
-            updateActionButton();
-            showToast('Dau la raundi ijayo limeghairiwa.', 'info');
-          } else {
-            if (!validateStakeInput(true)) {
-              showToast('Dau la chini ni 500 TZS.', 'warn');
-              return;
-            }
-            const stake = getParsedStake();
-            if (stake > state.balance) {
-              showToast('Salio halitoshi! Bonyeza kitufe cha kuongeza salio.', 'error');
-              return;
-            }
-            state.queuedStake = stake;
-            state.balance -= stake;
-            state.betQueuedForNextRound = true;
-            updateBalanceUI();
-            updateActionButton();
-            showToast(`Dau la ${formatTZS(stake)} limewekwa kwa raundi ijayo.`, 'info');
-          }
-        }
-      });
-
-      resetBalanceBtn.addEventListener('click', () => {
-        state.balance += INITIAL_BALANCE;
-        updateBalanceUI();
-        showToast('Umeongeza salio la majaribio: +10,000 TZS', 'success');
-      });
-
-      muteBtn.addEventListener('click', () => {
-        state.muted = !state.muted;
-        soundOnIcon.classList.toggle('hidden', state.muted);
-        soundOffIcon.classList.toggle('hidden', !state.muted);
-        if (!state.muted) ensureAudio();
-      });
-
-      stakeInput.addEventListener('input', () => {
-        validateStakeInput(true);
-        updateActionButton();
-      });
-
-      minusBtn.addEventListener('click', () => {
-        const next = Math.max(MIN_BET, getParsedStake() - 100);
-        stakeInput.value = next;
-        validateStakeInput(true);
-        updateActionButton();
-      });
-
-      plusBtn.addEventListener('click', () => {
-        stakeInput.value = Math.min(Math.max(MIN_BET, state.balance), getParsedStake() + 100);
-        validateStakeInput(true);
-        updateActionButton();
-      });
-
-      document.querySelectorAll('.quick-stake').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const val = parseInt(btn.getAttribute('data-set'), 10);
-          stakeInput.value = val;
-          validateStakeInput(true);
-          updateActionButton();
-        });
-      });
-
-      doubleBtn.addEventListener('click', () => {
-        stakeInput.value = Math.max(MIN_BET, getParsedStake() * 2);
-        validateStakeInput(true);
-        updateActionButton();
-      });
-
-      maxBtn.addEventListener('click', () => {
-        stakeInput.value = Math.max(MIN_BET, Math.floor(state.balance));
-        validateStakeInput(true);
-        updateActionButton();
-      });
-<!-- ... existing code ... -->
+function unlockAdm(){
+  if(document.getElementById("pinIn").value!==PIN) return alert("PIN si sahihi");
+  document.getElementById("admLock").style.display="none";
+  document.getElementById("admBody").style.display="block";
+  renderAdm();
+}
+function renderAdm(){
+  document.getElementById("admDeps").innerHTML = state.deps.map(d=>
+    `<div style="margin:6px 0">${d.user} • ${d.amt} TZS • ${d.ref} • <b>${d.st}</b>
+     ${d.st==="Pending"?`<button onclick="appDep(${d.id})">Kubali</button>`:""}</div>`
+  ).join("") || "Hakuna";
+  document.getElementById("admWits").innerHTML = state.wits.map(w=>
+    `<div style="margin:6px 0">${w.user} • ${w.name} (${w.net} ${w.phone}) • ${w.amt} TZS • <b>${w.st}</b>
+     ${w.st==="Pending"?`<button onclick="payWit(${w.id})">Nimemlipa</button>`:""}</div>`
+  ).join("") || "Hakuna";
+}
+function appDep(id){const d=state.deps.find(x=>x.id===id); if(!d||d.st!=="Pending")return; d.st="Approved"; state.bal+=d.amt; save(); syncUI(); renderAdm();}
+function payWit(id){const w=state.wits.find(x=>x.id===id); if(!w||w.st!=="Pending")return; w.st="Paid"; save(); renderAdm();}
+</script>
+</body>
+</html>
